@@ -418,12 +418,25 @@
       el.classList.remove('eco-faded');
       el.classList.remove('eco-child');
     });
-    if (!on || id.indexOf('cat-') !== 0) return;
-    var cat = DATA[id].category;
+    svg.querySelectorAll('.eco-sublink.active').forEach(function (l) { l.classList.remove('active'); });
+    var isSub = id.indexOf('sub-') === 0;
+    if (!on || (id.indexOf('cat-') !== 0 && !isSub)) return;
     var keep = { brightway: true };
     keep[id] = true;
-    Object.keys(DATA).forEach(function (k) {
-      if (k.indexOf('cat-') !== 0 && DATA[k].category === cat) keep[k] = true;
+    if (isSub) {
+      var cid = id.slice(4);
+      toolsIn(cid).forEach(function (t) { keep[t] = true; keep['cat-' + DATA[t].category] = true; });
+      svg.querySelectorAll('.eco-sublink').forEach(function (l) {
+        if (l.getAttribute('data-cat') === cid) l.classList.add('active');
+      });
+    } else {
+      var cat = DATA[id].category;
+      Object.keys(DATA).forEach(function (k) {
+        if (k.indexOf('cat-') !== 0 && DATA[k].category === cat) keep[k] = true;
+      });
+    }
+    svg.querySelectorAll('.eco-dot').forEach(function (d) {
+      if (!keep[d.getAttribute('data-tool')]) d.classList.add('eco-faded');
     });
     function ctr (k) {
       var g = svg.querySelector('.eco-node[data-id="' + k + '"]');
@@ -463,6 +476,113 @@
     }
   }
 
+  // ── Categories applied across the diagram's tools ──────────────────────────
+  var SUBCATS = [
+    { id: 'temporal',      label: 'Temporal',      color: '#1f6fb2',
+      desc: 'Tools that account for time: when emissions occur (dynamic or time-explicit LCA), or characterization factors that change by year.' },
+    { id: 'parameterized', label: 'Parameterized', color: '#7b4bb3',
+      desc: 'Tools that model LCA with parameters and formulas, for fast parametric sensitivity and Monte Carlo analysis.' },
+    { id: 'scenario',      label: 'Scenario',      color: '#d9731a',
+      desc: 'Tools that assess scenarios, such as energy-system and industrial transition pathways.' },
+    { id: 'prospective',   label: 'Prospective',   color: '#0f8f7e',
+      desc: 'Tools that assess future systems, using prospective background databases and forward-looking pathways.' },
+    { id: 'classical',     label: 'Classical LCA', color: '#59636b',
+      desc: 'Tools that implement or extend standard matrix-based LCA and impact assessment.' },
+    { id: 'regionalized',  label: 'Regionalized',  color: '#c23b73',
+      desc: 'Tools that apply region-specific or site-dependent characterization factors instead of global averages.' }
+  ];
+  var TOOLCATS = {
+    bw2calc:       [{ cat: 'classical', main: true }],
+    lca_algebraic: [{ cat: 'parameterized', main: true }, { cat: 'classical' }],
+    bw_temporalis: [{ cat: 'temporal', main: true }],
+    bw_timex:      [{ cat: 'temporal', main: true }, { cat: 'prospective' }],
+    pathways:      [{ cat: 'scenario', main: true }, { cat: 'prospective', main: true }, { cat: 'temporal' }],
+    edges:         [{ cat: 'regionalized', main: true }, { cat: 'temporal' }, { cat: 'classical' }],
+    bw2regional:   [{ cat: 'regionalized', main: true }, { cat: 'classical' }],
+    premise:       [{ cat: 'prospective', main: true }, { cat: 'scenario', main: true }],
+    futura:        [{ cat: 'scenario', main: true }, { cat: 'prospective', main: true }],
+    scenariolink:  [{ cat: 'scenario', main: true }, { cat: 'prospective', main: true }],
+    unfold:        [{ cat: 'scenario', main: true }, { cat: 'prospective' }],
+    lca_wrench:    [{ cat: 'parameterized', main: true }, { cat: 'classical', main: true }, { cat: 'prospective' }],
+    activity_browser: [{ cat: 'classical', main: true }, { cat: 'scenario' }, { cat: 'parameterized' }, { cat: 'prospective' }],
+    firefly:       [{ cat: 'classical', main: true }],
+    panel_webapp:  [{ cat: 'classical', main: true }],
+    bw2analyzer:   [{ cat: 'classical', main: true }]
+  };
+  function subcat (id) {
+    for (var i = 0; i < SUBCATS.length; i++) if (SUBCATS[i].id === id) return SUBCATS[i];
+  }
+  function toolsIn (catId) {
+    return Object.keys(TOOLCATS).filter(function (t) {
+      return TOOLCATS[t].some(function (c) { return c.cat === catId; });
+    });
+  }
+  SUBCATS.forEach(function (c) {
+    DATA['sub-' + c.id] = {
+      label: c.label,
+      category: 'subcat',
+      categoryLabel: 'Category',
+      tooltip: c.label,
+      description: c.desc,
+      github: null,
+      docs: null
+    };
+  });
+
+  function drawSubcats () {
+    var svg = document.querySelector('.eco-svg');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    function el (name, attrs, parent) {
+      var e = document.createElementNS(NS, name);
+      Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    var Y = 522, H = 24, x = 200;
+    el('line', { x1: 24, y1: 502, x2: 936, y2: 502, stroke: '#d9d7c9', 'stroke-width': 1 }, svg);
+    var label = el('text', { x: 24, y: Y + H / 2, 'dominant-baseline': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#3C5343' }, svg);
+    label.textContent = 'Categories';
+    var chips = {};
+    SUBCATS.forEach(function (c) {
+      var g = el('g', { 'class': 'eco-node eco-subcat', 'data-id': 'sub-' + c.id, tabindex: 0, role: 'button', 'aria-label': c.label + ' category' }, svg);
+      var rect = el('rect', { x: x, y: Y, height: H, rx: 12, fill: c.color }, g);
+      var text = el('text', { x: x + 12, y: Y + H / 2, 'dominant-baseline': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#fff' }, g);
+      text.textContent = c.label;
+      var w = text.getBBox().width + 24;
+      rect.setAttribute('width', w);
+      text.setAttribute('x', x + w / 2);
+      text.setAttribute('text-anchor', 'middle');
+      chips[c.id] = { x: x + w / 2, y: Y };
+      x += w + 8;
+    });
+
+    // hover links (chip → tool), hidden until a chip is hovered; drawn beneath the nodes
+    var linkGroup = el('g', { 'class': 'eco-sublinks' });
+    var dotGroup = el('g', { 'class': 'eco-dots' }, svg);
+    Object.keys(TOOLCATS).forEach(function (tool) {
+      var g = svg.querySelector('.eco-node[data-id="' + tool + '"]');
+      if (!g) return;
+      var b = g.getBBox();
+      TOOLCATS[tool].forEach(function (t, i) {
+        var c = subcat(t.cat), p = chips[t.cat];
+        var tx = b.x + b.width / 2, ty = b.y + b.height;
+        var mx = (p.x + tx) / 2, my = (p.y + ty) / 2;
+        var dx = tx - p.x, dy = ty - p.y;
+        el('path', {
+          d: 'M' + p.x + ',' + p.y + ' Q' + (mx - dy * 0.12) + ',' + (my + dx * 0.12) + ' ' + tx + ',' + ty,
+          'class': 'eco-sublink', 'data-cat': t.cat, 'data-tool': tool, stroke: c.color
+        }, linkGroup);
+        el('circle', {
+          cx: b.x + b.width - 10 - i * 12, cy: b.y + 1, r: 5,
+          fill: c.color, stroke: '#fff', 'stroke-width': 1.6,
+          'class': 'eco-dot', 'data-tool': tool, 'data-cat': t.cat
+        }, dotGroup);
+      });
+    });
+    svg.insertBefore(linkGroup, svg.querySelector('.eco-node'));
+  }
+
   // ── DOM refs ──────────────────────────────────────────────────
   var tooltip, overlay, modalCat, modalTitle, modalDesc, modalLinks, modalClose;
 
@@ -478,6 +598,7 @@
     if (!tooltip || !overlay) return;
 
     drawLinks();
+    drawSubcats();
 
     // Attach events to every .eco-node
     document.querySelectorAll('.eco-node').forEach(function (node) {
@@ -496,6 +617,15 @@
       node.addEventListener('keydown',    function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(data, id); }
       });
+    });
+
+    document.querySelectorAll('.eco-dot').forEach(function (dot) {
+      var label = subcat(dot.getAttribute('data-cat')).label;
+      var tool = dot.getAttribute('data-tool');
+      dot.addEventListener('mouseenter', function (e) { showTooltip(e, label); });
+      dot.addEventListener('mousemove',  moveTooltip);
+      dot.addEventListener('mouseleave', hideTooltip);
+      dot.addEventListener('click', function () { hideTooltip(); openModal(DATA[tool], tool); });
     });
 
     modalClose.addEventListener('click', closeModal);
@@ -533,6 +663,18 @@
     modalCat.className   = 'eco-modal-category cat-' + data.category;
     modalTitle.textContent = data.label;
     modalDesc.innerHTML = data.description;
+
+    if (id && id.indexOf('sub-') === 0) {
+      var items = toolsIn(id.slice(4)).map(function (t) {
+        return '<li><strong>' + DATA[t].label + '</strong></li>';
+      });
+      modalDesc.innerHTML += '<h4 class="eco-modal-works">Tools in this category</h4><ul class="eco-modal-works-list">' + items.join('') + '</ul>';
+    } else if (id && TOOLCATS[id]) {
+      var cats = TOOLCATS[id].map(function (t) {
+        return '<li><strong>' + subcat(t.cat).label + '</strong></li>';
+      });
+      modalDesc.innerHTML += '<h4 class="eco-modal-works">Categories</h4><ul class="eco-modal-works-list">' + cats.join('') + '</ul>';
+    }
 
     var rel = id ? linksFor(id) : [];
     if (rel.length) {
