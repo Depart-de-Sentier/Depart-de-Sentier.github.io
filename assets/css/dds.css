@@ -2274,7 +2274,51 @@ a.news-tag:hover {
 }
 
 .school-back-nav {
-  padding-top: var(--space-2xl);
+  padding-top: var(--space-md);
+}
+
+/* --- Individual school pages ---
+   These pages also load Skeleton, whose rem sizes assume a 10px root;
+   with our 16px root they come out 1.6x too large. Rescale here. */
+.school-page .btn-back-to-schools {
+  padding: 0.4rem 1.1rem;
+  font-size: 0.9rem;
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-md);
+}
+
+.school-page .groupphoto {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto var(--space-md);
+  border-radius: var(--border-radius);
+}
+
+.school-page h3 {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  margin-bottom: var(--space-xs);
+}
+
+.school-page h4 {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-xs);
+}
+
+.school-page h5 {
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+.school-page .column > h5:first-child,
+.school-page .columns > h5:first-child {
+  margin-top: 0;
+}
+
+.school-page hr {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 .btn-back-to-schools {
