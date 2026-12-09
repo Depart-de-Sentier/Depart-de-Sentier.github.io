@@ -3,30 +3,70 @@
 <head>
 
   <meta charset="utf-8">
-  <title>DdS Autumn School 2025</title>
-  <meta name="description" content="Autumn School 2025 information and registration link.">
+  <title>DdS Spring School 2027</title>
+  <meta name="description" content="Spring School 2027 information and registration link.">
   <meta name="author" content="Chris Mutel">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet" type="text/css">
 
-  <link rel="stylesheet" href="/css/normalize.css">
-  <link rel="stylesheet" href="/css/skeleton.css">
-  <link rel="stylesheet" href="/css/dds.css">
+  <link rel="stylesheet" href="../../assets/css/normalize.css">
+  <link rel="stylesheet" href="../../assets/css/skeleton.css">
+  <link rel="stylesheet" href="../../assets/css/dds.css">
 
   <!-- Generated using https://favicon.io/favicon-converter/, what a great service! -->
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/images/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
 
 </head>
 <body>
+  <nav class="site-nav">
+    <div class="site-container">
+      <a href="/">
+        <img src="../../assets/images/logos/Green Logo.svg" alt="Départ de Sentier" class="nav-logo">
+      </a>
+      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-overlay"></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/">Home</a></li>
+        <li class="nav-dropdown nav-dropdown-about">
+          <a href="/about/" class="nav-dropdown-toggle">About</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/about/mission">Mission</a></li>
+            <li><a href="/about/ecosystem">The Ecosystem</a></li>
+            <li><a href="/about/sentier-platform.html">Sentier Platform</a></li>
+            <li><a href="/about/team.html">Team</a></li>
+            <li><a href="/about/governance.html">Governance</a></li>
+            <li><a href="/careers/">Careers</a></li>
+          </ul>
+        </li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li class="nav-dropdown nav-dropdown-events">
+          <a href="/events/" class="nav-dropdown-toggle">Events</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/events/brightcon.html">Brightcon</a></li>
+            <li><a href="/schools/">Schools</a></li>
+          </ul>
+        </li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li class="nav-cta"><a href="https://events.d-d-s.ch/">Become a Member</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <div class="container">
     <div class="header"></div>
-    <div class="row" style="margin-top: 3rem;">
-      <img class="groupphoto" src="/images/Group-picture-2022.png" alt="Group portrait of 2022 participants">
+    <div class="school-back-nav">
+      <a href="/schools/" class="btn-back-to-schools">Back to Schools</a>
+    </div>
+    <div class="row">
+      <img class="groupphoto" src="../../assets/images/team/Group-picture-2022.png" alt="Group portrait of 2022 participants">
       <h3 style="text-align: center;">Spring School 2027: The New World of Open Sustainability Assessment</h3>
       <h4 style="text-align: center;">May 9-14, <a href="https://www.moeschberg.ch/">Hotel Möschberg</a>, <a href="https://map.search.ch/Grossh%C3%B6chstetten">Grosshöchstetten</a>, Switzerland</h4>
     </div>
@@ -43,10 +83,10 @@
         <h5>Course overview</h5>
         <p>Open sustainability assessment has never been easier or more exciting - an explosion of tools and data, combined with LLM-assisted coding tools, are allowing us to start the journey towards comprehensive, open, and robust results. In this school, you will learn how to use the latest generation of sustainability assessment tools, including Brightway version 3. You will also learn how to manage data and source code, how to use AI to interact with and develop new and existing tools, and how to work with and contribute to the BAFU open LCI database.</p>
         <p>Brightway version 3 is designed for modularity and AI-driven development. In active development, it will consist of a set of strictly defined interfaces and data schemas. Such structures reduce flexibility, but are a massive improvement to consistency, and significantly help LLMs. Each module will have reference implementations, but any individual component can be substituted by another module supporting the same interface. This means that you can substitute in your own database, user interface, or whatever else you want.</p>
-        <p>The <a href="">BAFU database</a>, released by the <a href="">Swiss Federal Office of the Environment</a>, is one of the most exciting development in open sustainability assessment in recent years. It is relatively comprehensive, openly licensed, and easy to work with. It has also catalysed contributions from other government agencies and the academic community.</p>
+        <p>The <a href="">BAFU database</a>, released by the <a href="">Swiss Federal Office of the Environment</a>, is one of the most exciting developments in open sustainability assessment in recent years. It is relatively comprehensive, openly licensed, and easy to work with. It has also catalysed contributions from other government agencies and the academic community.</p>
         <p>Our school will continue this direction. The course is organised around group projects, and each group project should make a contribution to the current BAFU version - either data corrections, submission of new data, the addition of data quality measurements or other analysis algorithms, or other ways to make the data accessible to the research community or general public.</p>
-        <p>The structure of the school starts with a half-day introduction and Python refresher on Sunday, followed by two days of interactive teaching sessions on Brightway and other open source tools, version control, and LLM-assisted coding. Teaching will problem-driven, with students learning by doing based on short inputs from the instructors. From Wednesday to Friday, you will work in small groups of around five people. There will be dedicated assistants to support group work. Groups will present their results on Friday afternoon.</p>
-        <p>This Spring School is primarily aimed at PhD students and postdocs who are studying or using LCA/MFA/Industrial ecology, but others (including professors and professionals) are also welcome to apply. Students who complete the school will receive a certificate for 2 ETCS credit points. Enrollment is limited to 30 people.</p>
+        <p>The structure of the school starts with a half-day introduction and Python refresher on Sunday, followed by two days of interactive teaching sessions on Brightway and other open source tools, version control, and LLM-assisted coding. Teaching will be problem-driven, with students learning by doing based on short inputs from the instructors. From Wednesday to Friday, you will work in small groups of around five people. There will be dedicated assistants to support group work. Groups will present their results on Friday afternoon.</p>
+        <p>This Spring School is primarily aimed at PhD students and postdocs who are studying or using LCA/MFA/Industrial ecology, but others (including professors and professionals) are also welcome to apply. Students who complete the school will receive a certificate for 2 ECTS credit points. Enrollment is limited to 30 people.</p>
       </div>
       <div class="one-half column">
         <h5>Location</h5>
@@ -54,9 +94,9 @@
         <h5>Previous coding experience</h5>
         <p>No previous coding experience is necessary, but we recommend following a basic tutorial on Python. The LLM will write most of the code, but it's helpful to understand what it is doing.</p>
         <h5>Starting and ending times</h5>
-        <p>The school starts with at 11:00 on Sunday, TBD, and finishes at 16:00 on Friday, TBD; we will have a reception with drinks and snacks on Friday evening. The course accommodations run from Sunday morning to Friday evening, and additional nights at the Möschberg hotel can be booked directly with the operators.</p>
+        <p>The school starts at 11:00 on Sunday, TBD, and finishes at 16:00 on Friday, TBD; we will have a reception with drinks and snacks on Friday evening. The course accommodations run from Sunday morning to Friday evening, and additional nights at the Möschberg hotel can be booked directly with the operators.</p>
         <h5>Language</h5>
-        <p>The summer school will be in English.</p>
+        <p>The Spring School will be in English.</p>
         <h5>Course fees</h5>
         <table>
           <thead>
@@ -85,5 +125,6 @@
       </div>
     </div>
   </div>
+  <script src="../../assets/js/script.js" defer></script>
 </body>
 </html>
