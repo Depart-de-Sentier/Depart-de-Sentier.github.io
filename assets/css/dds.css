@@ -2321,6 +2321,14 @@ a.news-tag:hover {
   margin-bottom: var(--space-md);
 }
 
+.school-page .school-callout {
+  background-color: var(--color-bg-subtle);
+  border-left: 4px solid var(--color-accent-sage);
+  border-radius: var(--border-radius);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
 .btn-back-to-schools {
   display: inline-block;
   padding: 0.75rem 1.75rem;
