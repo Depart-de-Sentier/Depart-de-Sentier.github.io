@@ -16,7 +16,7 @@
 
   <link rel="stylesheet" href="../assets/css/dds.css?v=2">
   <link rel="stylesheet" href="../assets/css/missions.css?v=2">
-  <link rel="stylesheet" href="../assets/css/ecosystem-diagram.css?v=14">
+  <link rel="stylesheet" href="../assets/css/ecosystem-diagram.css?v=19">
 
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
@@ -119,222 +119,484 @@
             <p>DdS exists to support the people behind the code. Through our specialized training schools and the annual Brightcon conference, we foster knowledge exchange and open dialogue, effectively bridging the gap between academic innovation and industrial practice. By celebrating community milestones with contributor awards, we are cultivating a future where world-class sustainability data and tools remain open, accessible, and community-driven.</p>
           </div>
           <figure class="ecosystem-image">
-            <p class="eco-caption"><strong>Click any node to learn more</strong> · Interactive overview diagram developed based on <a href="https://docs.brightway.dev/en/latest/content/overview/ecosystem.html" target="_blank" rel="noopener noreferrer">Brightway open-source ecosystem</a></p>
+            <p class="eco-caption"><strong>Click any node to learn more</strong> · Interactive overview diagram developed based on <a href="https://docs.brightway.dev/en/latest/content/overview/ecosystem.html" target="_blank" rel="noopener noreferrer">Brightway open-source ecosystem</a> by Brightway documentation and <a href="https://premisedash-6f5a0259c487.herokuapp.com/ecosystem/" target="_blank" rel="noopener noreferrer">Brightway ecosystem catalogue</a> by PSI's Laboratory for Energy Systems Analysis. We added further tools from the community that both do not list yet: <button type="button" class="eco-jump" data-id="rosetta">rosetta</button>, <button type="button" class="eco-jump" data-id="lca_wrench">LCA Wrench</button> and <button type="button" class="eco-jump" data-id="prismlca">PrismLCA</button>.</p>
+            <div class="eco-toolbar" role="group" aria-label="Diagram controls">
+              <label class="eco-search">
+                <span class="visually-hidden">Find a tool</span>
+                <input type="search" id="eco-search" placeholder="Find a tool (e.g. premise, GIS, SimaPro)" autocomplete="off">
+              </label>
+              <div class="eco-zoom" aria-label="Zoom">
+                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+                <button type="button" data-zoom="reset" aria-label="Reset view">Reset</button>
+              </div>
+              <span id="eco-count" class="eco-count" aria-live="polite"></span>
+            </div>
             <div class="eco-svg-wrapper">
-              <svg viewBox="0 0 960 594" xmlns="http://www.w3.org/2000/svg"
+              <svg viewBox="0 0 1200 1040" xmlns="http://www.w3.org/2000/svg"
                    class="eco-svg" role="img"
                    aria-label="Interactive mind-map of the Brightway open-source LCA ecosystem. Click any node to learn more.">
-
-                <!-- background -->
-                <rect width="960" height="594" fill="#f4f3ec" rx="8"/>
-
-                <!-- ── Caption (top-left) ────────────────────────── -->
+                <!-- Generated from the Premise Hub ecosystem catalogue (v2.2, verified 2026-09-24) -->
+                <rect width="1200" height="1040" fill="#f4f3ec" rx="8"/>
 
                 <!-- ── CONNECTION LINES ──────────────────────────── -->
                 <!-- center → categories (thicker) -->
-                <line x1="480" y1="258" x2="258" y2="158" stroke="#9468C8" stroke-width="2.5" opacity="0.65"/>
-                <line x1="480" y1="258" x2="418" y2="80"  stroke="#C84030" stroke-width="2.5" opacity="0.65"/>
-                <line x1="480" y1="258" x2="600" y2="120" stroke="#C83870" stroke-width="2.5" opacity="0.65"/>
-                <line x1="480" y1="258" x2="678" y2="248" stroke="#8A8C10" stroke-width="2.5" opacity="0.65"/>
-                <line x1="480" y1="258" x2="670" y2="322" stroke="#C87010" stroke-width="2.5" opacity="0.65"/>
-                <line x1="480" y1="258" x2="490" y2="400" stroke="#A82878" stroke-width="2.5" opacity="0.65"/>
-                <line x1="480" y1="258" x2="255" y2="345" stroke="#4E8C18" stroke-width="2.5" opacity="0.65"/>
+                <line x1="600" y1="440" x2="255" y2="216" stroke="#9468C8" stroke-width="2.5" opacity="0.65"/>
+                <line x1="600" y1="440" x2="560" y2="100" stroke="#C84030" stroke-width="2.5" opacity="0.65"/>
+                <line x1="600" y1="440" x2="899" y2="187" stroke="#C83870" stroke-width="2.5" opacity="0.65"/>
+                <line x1="600" y1="440" x2="1000" y2="400" stroke="#8A8C10" stroke-width="2.5" opacity="0.65"/>
+                <line x1="600" y1="440" x2="980" y2="560" stroke="#C87010" stroke-width="2.5" opacity="0.65"/>
+                <line x1="600" y1="440" x2="715" y2="773" stroke="#A82878" stroke-width="2.5" opacity="0.65"/>
+                <line x1="600" y1="440" x2="232" y2="647" stroke="#4E8C18" stroke-width="2.5" opacity="0.65"/>
 
                 <!-- DATABASE → tools -->
-                <line x1="258" y1="158" x2="130" y2="90"  stroke="#9468C8" stroke-width="1.5" opacity="0.45"/>
-                <line x1="258" y1="158" x2="128" y2="165" stroke="#9468C8" stroke-width="1.5" opacity="0.45"/>
-                <line x1="258" y1="158" x2="268" y2="262" stroke="#9468C8" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="scenariolink" x1="255" y1="216" x2="142" y2="214" stroke="#9468C8" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw_aggregation" x1="255" y1="216" x2="167" y2="159" stroke="#9468C8" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="edge_of_the_world" x1="255" y1="216" x2="204" y2="124" stroke="#9468C8" stroke-width="1.5" opacity="0.45"/>
 
                 <!-- WebApp → tools -->
-                <line x1="418" y1="80"  x2="330" y2="38"  stroke="#C84030" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="panel_webapp" x1="560" y1="100" x2="482" y2="30" stroke="#C84030" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="brightwebapp" x1="560" y1="100" x2="638" y2="30" stroke="#C84030" stroke-width="1.5" opacity="0.45"/>
 
                 <!-- IN/OUT → tools -->
-                <line x1="600" y1="120" x2="580" y2="50"  stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
-                <line x1="600" y1="120" x2="730" y2="68"  stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
-                <line x1="600" y1="120" x2="760" y2="150" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
-                <line x1="600" y1="120" x2="760" y2="210" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
-                <line x1="600" y1="120" x2="820" y2="98"  stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="brightpath" x1="899" y1="187" x2="791" y2="115" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="rosetta" x1="899" y1="187" x2="804" y2="81" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="unfold" x1="899" y1="187" x2="882" y2="52" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="aligned_converter" x1="899" y1="187" x2="914" y2="117" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="brightway_ef4lca" x1="899" y1="187" x2="931" y2="86" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="brightway_olca" x1="899" y1="187" x2="984" y2="52" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw_hestia_bridge" x1="899" y1="187" x2="842" y2="151" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw_interface_schemas" x1="899" y1="187" x2="1072" y2="127" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw_simapro_csv" x1="899" y1="187" x2="1012" y2="161" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="fauldier" x1="899" y1="187" x2="1004" y2="195" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="openlca2bw" x1="899" y1="187" x2="995" y2="228" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="pyecospold" x1="899" y1="187" x2="1026" y2="263" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="pyilcd" x1="899" y1="187" x2="937" y2="263" stroke="#C83870" stroke-width="1.5" opacity="0.45"/>
 
                 <!-- VISUALIZATION → tools -->
-                <line x1="678" y1="248" x2="840" y2="190" stroke="#8A8C10" stroke-width="1.5" opacity="0.45"/>
-                <line x1="678" y1="248" x2="840" y2="278" stroke="#8A8C10" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="polyviz" x1="1000" y1="400" x2="1115" y2="398" stroke="#8A8C10" stroke-width="1.5" opacity="0.45"/>
 
                 <!-- USER INTERFACE → tools -->
-                <line x1="670" y1="322" x2="826" y2="378" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
-                <line x1="670" y1="322" x2="730" y2="425" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
-                <line x1="670" y1="322" x2="840" y2="333" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="activity_browser" x1="980" y1="560" x2="1041" y2="475" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="firefly" x1="980" y1="560" x2="1098" y2="527" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="lca_wrench" x1="980" y1="560" x2="1108" y2="562" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw2ui" x1="980" y1="560" x2="1078" y2="597" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw_matchbox" x1="980" y1="560" x2="1057" y2="632" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="lcopt" x1="980" y1="560" x2="1015" y2="666" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="prismlca" x1="980" y1="560" x2="936" y2="656" stroke="#C87010" stroke-width="1.5" opacity="0.45"/>
 
                 <!-- INVENTORY → tools -->
-                <line x1="490" y1="400" x2="648" y2="418" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
-                <line x1="490" y1="400" x2="590" y2="460" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
-                <line x1="490" y1="400" x2="488" y2="468" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
-                <line x1="490" y1="400" x2="378" y2="440" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="futura" x1="715" y1="773" x2="737" y2="736" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="ocelot" x1="715" y1="773" x2="810" y2="714" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="premise" x1="715" y1="773" x2="888" y2="743" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="wurst" x1="715" y1="773" x2="811" y2="746" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="carculator" x1="715" y1="773" x2="824" y2="778" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="carculator_bus" x1="715" y1="773" x2="942" y2="778" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="carculator_truck" x1="715" y1="773" x2="809" y2="809" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="carculator_two_wheeler" x1="715" y1="773" x2="900" y2="841" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="ecoinvent_migrate" x1="715" y1="773" x2="884" y2="875" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="flodym" x1="715" y1="773" x2="774" y2="844" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="mescal" x1="715" y1="773" x2="773" y2="879" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="multifunctional" x1="715" y1="773" x2="666" y2="896" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="odym" x1="715" y1="773" x2="706" y2="863" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="pylcaio" x1="715" y1="773" x2="636" y2="863" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="randonneur" x1="715" y1="773" x2="545" y2="863" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="regioinvent" x1="715" y1="773" x2="686" y2="828" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="regiopremise" x1="715" y1="773" x2="580" y2="829" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="sense" x1="715" y1="773" x2="491" y2="829" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="shrecc" x1="715" y1="773" x2="621" y2="793" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="simodin" x1="715" y1="773" x2="544" y2="794" stroke="#A82878" stroke-width="1.5" opacity="0.45"/>
 
                 <!-- ASSESSMENT → tools -->
-                <line x1="255" y1="345" x2="435" y2="340" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
-                <line x1="255" y1="345" x2="282" y2="425" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
-                <line x1="255" y1="345" x2="172" y2="438" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
-                <line x1="255" y1="345" x2="118" y2="368" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
-                <line x1="255" y1="345" x2="88"  y2="280" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
-                <line x1="255" y1="345" x2="148" y2="208" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
-                <line x1="255" y1="345" x2="363" y2="395" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw2regional" x1="232" y1="647" x2="291" y2="700" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw_temporalis" x1="232" y1="647" x2="331" y2="734" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="bw_timex" x1="232" y1="647" x2="351" y2="769" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="edges" x1="232" y1="647" x2="237" y2="734" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="lca_algebraic" x1="232" y1="647" x2="249" y2="768" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="pathways" x1="232" y1="647" x2="232" y2="801" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="dynamic_characterization" x1="232" y1="647" x2="106" y2="734" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="enbios" x1="232" y1="647" x2="154" y2="767" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="iwp_reborn" x1="232" y1="647" x2="67" y2="765" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="lcpy" x1="232" y1="647" x2="207" y2="698" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="moca" x1="232" y1="647" x2="146" y2="701" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="optimex" x1="232" y1="647" x2="75" y2="700" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="pandarus" x1="232" y1="647" x2="125" y2="668" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="pbaesa" x1="232" y1="647" x2="127" y2="638" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="pelca" x1="232" y1="647" x2="100" y2="605" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="premise_gwp" x1="232" y1="647" x2="189" y2="605" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="presamples" x1="232" y1="647" x2="126" y2="572" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="prosperdyn" x1="232" y1="647" x2="104" y2="538" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="pulpo" x1="232" y1="647" x2="212" y2="572" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="relics" x1="232" y1="647" x2="194" y2="539" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
+                <line data-tool="trails" x1="232" y1="647" x2="192" y2="506" stroke="#4E8C18" stroke-width="1.5" opacity="0.45"/>
 
                 <!-- ── TOOL NODES ────────────────────────────────── -->
 
                 <!-- DATABASE tools -->
                 <g class="eco-node eco-tool" data-id="scenariolink" tabindex="0" role="button" aria-label="ScenarioLink">
-                  <rect x="77"  y="77"  width="106" height="26" rx="13" fill="#C8A8E0"/>
-                  <text x="130" y="90"  text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ScenarioLink</text>
+                  <rect x="89" y="201" width="105" height="26" rx="13" fill="#C8A8E0"/>
+                  <text x="142" y="214" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ScenarioLink</text>
                 </g>
-                <g class="eco-node eco-tool" data-id="bw2data" tabindex="0" role="button" aria-label="bw2data">
-                  <rect x="89"  y="152" width="78"  height="26" rx="13" fill="#C8A8E0"/>
-                  <text x="128" y="165" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw2data</text>
+                <g class="eco-node eco-tool" data-id="bw_aggregation" tabindex="0" role="button" aria-label="bw_aggregation">
+                  <rect x="108" y="146" width="118" height="26" rx="13" fill="#C8A8E0"/>
+                  <text x="167" y="159" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_aggregation</text>
                 </g>
-                <g class="eco-node eco-tool" data-id="bw_processing" tabindex="0" role="button" aria-label="bw_processing">
-                  <rect x="212" y="249" width="112" height="26" rx="13" fill="#C8A8E0"/>
-                  <text x="268" y="262" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_processing</text>
+                <g class="eco-node eco-tool" data-id="edge_of_the_world" tabindex="0" role="button" aria-label="edge-of-the-world">
+                  <rect x="135" y="111" width="138" height="26" rx="13" fill="#C8A8E0"/>
+                  <text x="204" y="124" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">edge-of-the-world</text>
                 </g>
 
                 <!-- WebApp tools -->
                 <g class="eco-node eco-tool" data-id="panel_webapp" tabindex="0" role="button" aria-label="Panel WebApp">
-                  <rect x="277" y="25"  width="106" height="26" rx="13" fill="#EBA898"/>
-                  <text x="330" y="38"  text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Panel WebApp</text>
+                  <rect x="429" y="17" width="105" height="26" rx="13" fill="#EBA898"/>
+                  <text x="482" y="30" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Panel WebApp</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="brightwebapp" tabindex="0" role="button" aria-label="Brightwebapp">
+                  <rect x="586" y="17" width="105" height="26" rx="13" fill="#EBA898"/>
+                  <text x="638" y="30" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Brightwebapp</text>
                 </g>
 
                 <!-- IN/OUT tools -->
-                <g class="eco-node eco-tool" data-id="ecoinvent_interface" tabindex="0" role="button" aria-label="ecoinvent_interface">
-                  <rect x="506" y="37"  width="148" height="26" rx="13" fill="#F0A0C0"/>
-                  <text x="580" y="50"  text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ecoinvent_interface</text>
-                </g>
                 <g class="eco-node eco-tool" data-id="brightpath" tabindex="0" role="button" aria-label="brightpath">
-                  <rect x="685" y="55"  width="90"  height="26" rx="13" fill="#F0A0C0"/>
-                  <text x="730" y="68"  text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">brightpath</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="bw2io" tabindex="0" role="button" aria-label="bw2io">
-                  <rect x="730" y="137" width="60"  height="26" rx="13" fill="#F0A0C0"/>
-                  <text x="760" y="150" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw2io</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="unfold" tabindex="0" role="button" aria-label="unfold">
-                  <rect x="727" y="197" width="66"  height="26" rx="13" fill="#F0A0C0"/>
-                  <text x="760" y="210" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">unfold</text>
+                  <rect x="745" y="102" width="91" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="791" y="115" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">brightpath</text>
                 </g>
                 <g class="eco-node eco-tool" data-id="rosetta" tabindex="0" role="button" aria-label="rosetta">
-                  <rect x="780" y="85"  width="80"  height="26" rx="13" fill="#F0A0C0"/>
-                  <text x="820" y="98"  text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">rosetta</text>
+                  <rect x="768" y="68" width="71" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="804" y="81" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">rosetta</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="unfold" tabindex="0" role="button" aria-label="unfold">
+                  <rect x="850" y="39" width="64" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="882" y="52" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">unfold</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="aligned_converter" tabindex="0" role="button" aria-label="ALIGNED converter">
+                  <rect x="845" y="104" width="138" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="914" y="117" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ALIGNED converter</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="brightway_ef4lca" tabindex="0" role="button" aria-label="brightway-ef4lca">
+                  <rect x="865" y="73" width="132" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="931" y="86" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">brightway-ef4lca</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="brightway_olca" tabindex="0" role="button" aria-label="brightway-olca">
+                  <rect x="925" y="39" width="118" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="984" y="52" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">brightway-olca</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="bw_hestia_bridge" tabindex="0" role="button" aria-label="bw_hestia_bridge">
+                  <rect x="776" y="138" width="132" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="842" y="151" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_hestia_bridge</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="bw_interface_schemas" tabindex="0" role="button" aria-label="bw_interface_schemas">
+                  <rect x="993" y="114" width="158" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="1072" y="127" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_interface_schemas</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="bw_simapro_csv" tabindex="0" role="button" aria-label="bw_simapro_csv">
+                  <rect x="953" y="148" width="118" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="1012" y="161" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_simapro_csv</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="fauldier" tabindex="0" role="button" aria-label="FAULDIER">
+                  <rect x="965" y="182" width="78" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="1004" y="195" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">FAULDIER</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="openlca2bw" tabindex="0" role="button" aria-label="openlca2bw">
+                  <rect x="950" y="215" width="91" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="995" y="228" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">openlca2bw</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="pyecospold" tabindex="0" role="button" aria-label="pyecospold">
+                  <rect x="980" y="250" width="91" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="1026" y="263" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">pyecospold</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="pyilcd" tabindex="0" role="button" aria-label="pyilcd">
+                  <rect x="905" y="250" width="64" height="26" rx="13" fill="#F0A0C0"/>
+                  <text x="937" y="263" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">pyilcd</text>
                 </g>
 
                 <!-- VISUALIZATION tools -->
                 <g class="eco-node eco-tool" data-id="polyviz" tabindex="0" role="button" aria-label="polyviz">
-                  <rect x="804" y="177" width="72"  height="26" rx="13" fill="#E0E060"/>
-                  <text x="840" y="190" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">polyviz</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="bw2analyzer" tabindex="0" role="button" aria-label="bw2analyzer">
-                  <rect x="791" y="265" width="98"  height="26" rx="13" fill="#E0E060"/>
-                  <text x="840" y="278" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw2analyzer</text>
+                  <rect x="1079" y="385" width="71" height="26" rx="13" fill="#E0E060"/>
+                  <text x="1115" y="398" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">polyviz</text>
                 </g>
 
                 <!-- USER INTERFACE tools -->
                 <g class="eco-node eco-tool" data-id="activity_browser" tabindex="0" role="button" aria-label="Activity Browser">
-                  <rect x="763" y="365" width="126" height="26" rx="13" fill="#F5C870"/>
-                  <text x="826" y="378" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Activity Browser</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="lca_wrench" tabindex="0" role="button" aria-label="LCA Wrench">
-                  <rect x="794" y="320" width="92" height="26" rx="13" fill="#F5C870"/>
-                  <text x="840" y="333" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">LCA Wrench</text>
+                  <rect x="975" y="462" width="132" height="26" rx="13" fill="#F5C870"/>
+                  <text x="1041" y="475" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Activity Browser</text>
                 </g>
                 <g class="eco-node eco-tool" data-id="firefly" tabindex="0" role="button" aria-label="firefly">
-                  <rect x="694" y="412" width="72" height="26" rx="13" fill="#F5C870"/>
-                  <text x="730" y="425" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">firefly</text>
+                  <rect x="1063" y="514" width="71" height="26" rx="13" fill="#F5C870"/>
+                  <text x="1098" y="527" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">firefly</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="lca_wrench" tabindex="0" role="button" aria-label="LCA Wrench">
+                  <rect x="1063" y="549" width="91" height="26" rx="13" fill="#F5C870"/>
+                  <text x="1108" y="562" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">LCA Wrench</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="bw2ui" tabindex="0" role="button" aria-label="bw2ui / bw25ui">
+                  <rect x="1019" y="584" width="118" height="26" rx="13" fill="#F5C870"/>
+                  <text x="1078" y="597" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw2ui / bw25ui</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="bw_matchbox" tabindex="0" role="button" aria-label="bw_matchbox">
+                  <rect x="1008" y="619" width="98" height="26" rx="13" fill="#F5C870"/>
+                  <text x="1057" y="632" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_matchbox</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="lcopt" tabindex="0" role="button" aria-label="lcopt">
+                  <rect x="986" y="653" width="58" height="26" rx="13" fill="#F5C870"/>
+                  <text x="1015" y="666" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">lcopt</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="prismlca" tabindex="0" role="button" aria-label="PrismLCA">
+                  <rect x="897" y="643" width="78" height="26" rx="13" fill="#F5C870"/>
+                  <text x="936" y="656" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">PrismLCA</text>
                 </g>
 
                 <!-- INVENTORY tools -->
                 <g class="eco-node eco-tool" data-id="futura" tabindex="0" role="button" aria-label="futura">
-                  <rect x="615" y="405" width="66"  height="26" rx="13" fill="#EE80C0"/>
-                  <text x="648" y="418" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">futura</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="premise" tabindex="0" role="button" aria-label="premise">
-                  <rect x="554" y="447" width="72"  height="26" rx="13" fill="#EE80C0"/>
-                  <text x="590" y="460" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">premise</text>
+                  <rect x="705" y="723" width="64" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="737" y="736" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">futura</text>
                 </g>
                 <g class="eco-node eco-tool" data-id="ocelot" tabindex="0" role="button" aria-label="ocelot">
-                  <rect x="455" y="455" width="66"  height="26" rx="13" fill="#EE80C0"/>
-                  <text x="488" y="468" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ocelot</text>
+                  <rect x="778" y="701" width="64" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="810" y="714" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ocelot</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="premise" tabindex="0" role="button" aria-label="premise">
+                  <rect x="852" y="730" width="71" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="888" y="743" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">premise</text>
                 </g>
                 <g class="eco-node eco-tool" data-id="wurst" tabindex="0" role="button" aria-label="wurst">
-                  <rect x="348" y="427" width="60"  height="26" rx="13" fill="#EE80C0"/>
-                  <text x="378" y="440" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">wurst</text>
+                  <rect x="782" y="733" width="58" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="811" y="746" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">wurst</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="carculator" tabindex="0" role="button" aria-label="carculator">
+                  <rect x="779" y="765" width="91" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="824" y="778" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">carculator</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="carculator_bus" tabindex="0" role="button" aria-label="carculator_bus">
+                  <rect x="883" y="765" width="118" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="942" y="778" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">carculator_bus</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="carculator_truck" tabindex="0" role="button" aria-label="carculator_truck">
+                  <rect x="743" y="796" width="132" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="809" y="809" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">carculator_truck</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="carculator_two_wheeler" tabindex="0" role="button" aria-label="carculator_two_wheeler">
+                  <rect x="814" y="828" width="172" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="900" y="841" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">carculator_two_wheeler</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="ecoinvent_migrate" tabindex="0" role="button" aria-label="ecoinvent_migrate">
+                  <rect x="815" y="862" width="138" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="884" y="875" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ecoinvent_migrate</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="flodym" tabindex="0" role="button" aria-label="flodym">
+                  <rect x="742" y="831" width="64" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="774" y="844" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">flodym</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="mescal" tabindex="0" role="button" aria-label="mescal">
+                  <rect x="741" y="866" width="64" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="773" y="879" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">mescal</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="multifunctional" tabindex="0" role="button" aria-label="multifunctional">
+                  <rect x="604" y="883" width="125" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="666" y="896" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">multifunctional</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="odym" tabindex="0" role="button" aria-label="ODYM">
+                  <rect x="680" y="850" width="51" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="706" y="863" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ODYM</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="pylcaio" tabindex="0" role="button" aria-label="pyLCAIO">
+                  <rect x="601" y="850" width="71" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="636" y="863" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">pyLCAIO</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="randonneur" tabindex="0" role="button" aria-label="Randonneur">
+                  <rect x="500" y="850" width="91" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="545" y="863" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Randonneur</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="regioinvent" tabindex="0" role="button" aria-label="Regioinvent">
+                  <rect x="637" y="815" width="98" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="686" y="828" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Regioinvent</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="regiopremise" tabindex="0" role="button" aria-label="Regiopremise">
+                  <rect x="528" y="816" width="105" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="580" y="829" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Regiopremise</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="sense" tabindex="0" role="button" aria-label="SENSE">
+                  <rect x="462" y="816" width="58" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="491" y="829" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">SENSE</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="shrecc" tabindex="0" role="button" aria-label="SHRECC">
+                  <rect x="589" y="780" width="64" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="621" y="793" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">SHRECC</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="simodin" tabindex="0" role="button" aria-label="SiModIn">
+                  <rect x="508" y="781" width="71" height="26" rx="13" fill="#EE80C0"/>
+                  <text x="544" y="794" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">SiModIn</text>
                 </g>
 
                 <!-- ASSESSMENT tools -->
-                <g class="eco-node eco-tool" data-id="edges" tabindex="0" role="button" aria-label="edges">
-                  <rect x="330" y="382" width="66"  height="26" rx="13" fill="#B8DE80"/>
-                  <text x="363" y="395" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">edges</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="lca_algebraic" tabindex="0" role="button" aria-label="lca_algebraic">
-                  <rect x="379" y="327" width="112" height="26" rx="13" fill="#B8DE80"/>
-                  <text x="435" y="340" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">lca_algebraic</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="bw2calc" tabindex="0" role="button" aria-label="bw2calc">
-                  <rect x="246" y="412" width="72"  height="26" rx="13" fill="#B8DE80"/>
-                  <text x="282" y="425" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw2calc</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="pathways" tabindex="0" role="button" aria-label="pathways">
-                  <rect x="133" y="425" width="78"  height="26" rx="13" fill="#B8DE80"/>
-                  <text x="172" y="438" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">pathways</text>
-                </g>
-                <g class="eco-node eco-tool" data-id="bw_timex" tabindex="0" role="button" aria-label="bw_timex">
-                  <rect x="79"  y="355" width="78"  height="26" rx="13" fill="#B8DE80"/>
-                  <text x="118" y="368" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_timex</text>
-                </g>
                 <g class="eco-node eco-tool" data-id="bw2regional" tabindex="0" role="button" aria-label="bw2regional">
-                  <rect x="39"  y="267" width="98"  height="26" rx="13" fill="#B8DE80"/>
-                  <text x="88"  y="280" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw2regional</text>
+                  <rect x="242" y="687" width="98" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="291" y="700" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw2regional</text>
                 </g>
                 <g class="eco-node eco-tool" data-id="bw_temporalis" tabindex="0" role="button" aria-label="bw_temporalis">
-                  <rect x="92"  y="195" width="112" height="26" rx="13" fill="#B8DE80"/>
-                  <text x="148" y="208" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_temporalis</text>
+                  <rect x="275" y="721" width="111" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="331" y="734" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_temporalis</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="bw_timex" tabindex="0" role="button" aria-label="bw_timex">
+                  <rect x="312" y="756" width="78" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="351" y="769" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">bw_timex</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="edges" tabindex="0" role="button" aria-label="edges">
+                  <rect x="208" y="721" width="58" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="237" y="734" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">edges</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="lca_algebraic" tabindex="0" role="button" aria-label="lca_algebraic">
+                  <rect x="194" y="755" width="111" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="249" y="768" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">lca_algebraic</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="pathways" tabindex="0" role="button" aria-label="pathways">
+                  <rect x="193" y="788" width="78" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="232" y="801" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">pathways</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="dynamic_characterization" tabindex="0" role="button" aria-label="dynamic_characterization">
+                  <rect x="14" y="721" width="185" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="106" y="734" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">dynamic_characterization</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="enbios" tabindex="0" role="button" aria-label="ENBIOS">
+                  <rect x="122" y="754" width="64" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="154" y="767" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ENBIOS</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="iwp_reborn" tabindex="0" role="button" aria-label="IWP Reborn">
+                  <rect x="21" y="752" width="91" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="67" y="765" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">IWP Reborn</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="lcpy" tabindex="0" role="button" aria-label="LcPy">
+                  <rect x="181" y="685" width="51" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="207" y="698" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">LcPy</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="moca" tabindex="0" role="button" aria-label="MOCA">
+                  <rect x="121" y="688" width="51" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="146" y="701" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">MOCA</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="optimex" tabindex="0" role="button" aria-label="Optimex">
+                  <rect x="39" y="687" width="71" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="75" y="700" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Optimex</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="pandarus" tabindex="0" role="button" aria-label="Pandarus">
+                  <rect x="86" y="655" width="78" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="125" y="668" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">Pandarus</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="pbaesa" tabindex="0" role="button" aria-label="pbaesa">
+                  <rect x="95" y="625" width="64" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="127" y="638" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">pbaesa</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="pelca" tabindex="0" role="button" aria-label="PELCA">
+                  <rect x="71" y="592" width="58" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="100" y="605" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">PELCA</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="premise_gwp" tabindex="0" role="button" aria-label="premise_gwp">
+                  <rect x="140" y="592" width="98" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="189" y="605" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">premise_gwp</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="presamples" tabindex="0" role="button" aria-label="presamples">
+                  <rect x="81" y="559" width="91" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="126" y="572" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">presamples</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="prosperdyn" tabindex="0" role="button" aria-label="ProspeRdyn">
+                  <rect x="58" y="525" width="91" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="104" y="538" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">ProspeRdyn</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="pulpo" tabindex="0" role="button" aria-label="PULPO">
+                  <rect x="183" y="559" width="58" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="212" y="572" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">PULPO</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="relics" tabindex="0" role="button" aria-label="RELICS">
+                  <rect x="162" y="526" width="64" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="194" y="539" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">RELICS</text>
+                </g>
+                <g class="eco-node eco-tool" data-id="trails" tabindex="0" role="button" aria-label="TRAILS">
+                  <rect x="160" y="493" width="64" height="26" rx="13" fill="#B8DE80"/>
+                  <text x="192" y="506" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2B2B2B">TRAILS</text>
                 </g>
 
                 <!-- ── CATEGORY NODES ─────────────────────────────── -->
                 <g class="eco-node eco-category" data-id="cat-database" tabindex="0" role="button" aria-label="DATABASE cluster">
-                  <rect x="194" y="143" width="128" height="30" rx="15" fill="#9468C8"/>
-                  <text x="258" y="158" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">DATABASE</text>
+                  <rect x="206" y="201" width="98" height="30" rx="15" fill="#9468C8"/>
+                  <text x="255.0" y="216" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">DATABASE</text>
                 </g>
                 <g class="eco-node eco-category" data-id="cat-webapp" tabindex="0" role="button" aria-label="WebApp cluster">
-                  <rect x="364" y="65"  width="108" height="30" rx="15" fill="#C84030"/>
-                  <text x="418" y="80"  text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">WebApp</text>
+                  <rect x="518" y="85" width="84" height="30" rx="15" fill="#C84030"/>
+                  <text x="560" y="100" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">WebApp</text>
                 </g>
                 <g class="eco-node eco-category" data-id="cat-inout" tabindex="0" role="button" aria-label="IN/OUT cluster">
-                  <rect x="544" y="105" width="112" height="30" rx="15" fill="#C83870"/>
-                  <text x="600" y="120" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">IN/OUT</text>
+                  <rect x="857" y="172" width="84" height="30" rx="15" fill="#C83870"/>
+                  <text x="899.0" y="187.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">IN/OUT</text>
                 </g>
                 <g class="eco-node eco-category" data-id="cat-visualization" tabindex="0" role="button" aria-label="VISUALIZATION cluster">
-                  <rect x="602" y="233" width="152" height="30" rx="15" fill="#A8A818"/>
-                  <text x="678" y="248" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="#2B2B2B">VISUALIZATION</text>
+                  <rect x="932" y="385" width="135" height="30" rx="15" fill="#A8A818"/>
+                  <text x="1000.0" y="400" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="#2B2B2B">VISUALIZATION</text>
                 </g>
                 <g class="eco-node eco-category" data-id="cat-ui" tabindex="0" role="button" aria-label="USER INTERFACE cluster">
-                  <rect x="590" y="307" width="160" height="30" rx="15" fill="#C87010"/>
-                  <text x="670" y="322" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">USER INTERFACE</text>
+                  <rect x="909" y="545" width="142" height="30" rx="15" fill="#C87010"/>
+                  <text x="980.0" y="560.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">USER INTERFACE</text>
                 </g>
                 <g class="eco-node eco-category" data-id="cat-inventory" tabindex="0" role="button" aria-label="INVENTORY cluster">
-                  <rect x="426" y="385" width="128" height="30" rx="15" fill="#A82878"/>
-                  <text x="490" y="400" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">INVENTORY</text>
+                  <rect x="662" y="758" width="106" height="30" rx="15" fill="#A82878"/>
+                  <text x="715.0" y="773.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">INVENTORY</text>
                 </g>
                 <g class="eco-node eco-category" data-id="cat-assessment" tabindex="0" role="button" aria-label="ASSESSMENT cluster">
-                  <rect x="182" y="330" width="146" height="30" rx="15" fill="#4E8C18"/>
-                  <text x="255" y="345" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">ASSESSMENT</text>
+                  <rect x="176" y="632" width="113" height="30" rx="15" fill="#4E8C18"/>
+                  <text x="232.0" y="647" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="white">ASSESSMENT</text>
                 </g>
 
                 <!-- ── CENTER NODE ────────────────────────────────── -->
                 <g class="eco-node eco-center" data-id="brightway" tabindex="0" role="button" aria-label="Brightway core framework">
-                  <circle cx="480" cy="258" r="42" fill="#3548CC"/>
-                  <text x="480" y="258" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="bold" fill="white">Brightway</text>
+                  <circle cx="600" cy="440" r="140" fill="#3548CC"/>
+                  <text x="600" y="344" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="white">Brightway</text>
+                </g>
+
+                <!-- core packages inside the Brightway circle (coloured by cluster) -->
+                <g class="eco-node eco-tool eco-core-tool" data-id="bw2data" tabindex="0" role="button" aria-label="bw2data">
+                  <rect x="516" y="371" width="61" height="22" rx="11" fill="#C8A8E0"/>
+                  <text x="547" y="382" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">bw2data</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="bw_processing" tabindex="0" role="button" aria-label="bw_processing">
+                  <rect x="586" y="371" width="98" height="22" rx="11" fill="#C8A8E0"/>
+                  <text x="634" y="382" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">bw_processing</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="matrix_utils" tabindex="0" role="button" aria-label="matrix_utils">
+                  <rect x="504" y="401" width="92" height="22" rx="11" fill="#C8A8E0"/>
+                  <text x="550" y="412" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">matrix_utils</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="stats_arrays" tabindex="0" role="button" aria-label="stats_arrays">
+                  <rect x="604" y="401" width="92" height="22" rx="11" fill="#C8A8E0"/>
+                  <text x="650" y="412" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">stats_arrays</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="ecoinvent_interface" tabindex="0" role="button" aria-label="ecoinvent_interface">
+                  <rect x="504" y="431" width="135" height="22" rx="11" fill="#F0A0C0"/>
+                  <text x="572" y="442" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">ecoinvent_interface</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="bw2io" tabindex="0" role="button" aria-label="bw2io">
+                  <rect x="647" y="431" width="49" height="22" rx="11" fill="#F0A0C0"/>
+                  <text x="672" y="442" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">bw2io</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="bw2parameters" tabindex="0" role="button" aria-label="bw2parameters">
+                  <rect x="516" y="461" width="98" height="22" rx="11" fill="#EE80C0"/>
+                  <text x="566" y="472" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">bw2parameters</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="bw2calc" tabindex="0" role="button" aria-label="bw2calc">
+                  <rect x="622" y="461" width="61" height="22" rx="11" fill="#B8DE80"/>
+                  <text x="653" y="472" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">bw2calc</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="bw_graph_tools" tabindex="0" role="button" aria-label="bw_graph_tools">
+                  <rect x="501" y="491" width="104" height="22" rx="11" fill="#B8DE80"/>
+                  <text x="553" y="502" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">bw_graph_tools</text>
+                </g>
+                <g class="eco-node eco-tool eco-core-tool" data-id="bw2analyzer" tabindex="0" role="button" aria-label="bw2analyzer">
+                  <rect x="613" y="491" width="86" height="22" rx="11" fill="#E0E060"/>
+                  <text x="656" y="502" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B2B2B">bw2analyzer</text>
                 </g>
 
                 <!-- legend for tool-to-tool links -->
-                <text x="24" y="570" dominant-baseline="middle" font-size="12" font-weight="700" fill="#3C5343">Tool links</text>
-                <path d="M200,570 L232,570" fill="none" stroke="#1f5a8f" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.9"/>
-                <text x="244" y="570" dominant-baseline="middle" font-size="12" fill="#555">Documented links between tools (hover a node to highlight its links)</text>
+                <line x1="24" y1="920" x2="1176" y2="920" stroke="#d9d7c9" stroke-width="1"/>
+                <text x="24" y="948" dominant-baseline="middle" font-size="12" font-weight="700" fill="#3C5343">Tool links</text>
+                <path d="M200,948 L232,948" fill="none" stroke="#1f5a8f" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.9"/>
+                <text x="244" y="948" dominant-baseline="middle" font-size="12" fill="#555">Documented links between tools (hover a node to highlight its links)</text>
 
               </svg>
             </div>
@@ -440,7 +702,8 @@
   </footer>
 
   <script src="../assets/js/script.js" defer></script>
-  <script src="../assets/js/ecosystem-diagram.js?v=10" defer></script>
+  <script src="../assets/js/ecosystem-hub-data.js?v=3" defer></script>
+  <script src="../assets/js/ecosystem-diagram.js?v=14" defer></script>
   <script>
     (function () {
       var SECTIONS = {

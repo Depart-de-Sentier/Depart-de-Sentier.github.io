@@ -387,7 +387,7 @@
       var b = g.getBBox();
       return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
     }
-    var C = { x: 480, y: 258 };   // diagram hub (Brightway)
+    var C = center('brightway') || { x: 0, y: 0 };   // diagram hub (Brightway)
     LINKS.forEach(function (l) {
       var p = center(l.a), q = center(l.b);
       if (!p || !q) return;
@@ -509,6 +509,25 @@
     panel_webapp:  [{ cat: 'classical', main: true }],
     bw2analyzer:   [{ cat: 'classical', main: true }]
   };
+  // ── Merge the generated Premise Hub catalogue (ecosystem-hub-data.js) ──
+  var HUB = window.ECO_HUB || null;
+  if (HUB) {
+    Object.keys(HUB.tools).forEach(function (k) {
+      var t = HUB.tools[k];
+      if (DATA[k]) { DATA[k].layer = t.layer; }
+      else DATA[k] = t;
+    });
+    HUB.links.forEach(function (l) {
+      var type = HUB.relationshipTypes[l.type] || '';
+      LINKS.push({ a: l.a, b: l.b, type: type,
+        a_text: (type ? '<em>' + type + ' →</em> ' : '') + l.text,
+        b_text: (type ? '<em>' + type + ' ←</em> ' : '') + l.text });
+    });
+    Object.keys(HUB.toolcats).forEach(function (k) {
+      if (!TOOLCATS[k]) TOOLCATS[k] = HUB.toolcats[k];
+    });
+  }
+
   function subcat (id) {
     for (var i = 0; i < SUBCATS.length; i++) if (SUBCATS[i].id === id) return SUBCATS[i];
   }
@@ -539,8 +558,8 @@
       if (parent) parent.appendChild(e);
       return e;
     }
-    var Y = 522, H = 24, x = 200;
-    el('line', { x1: 24, y1: 502, x2: 936, y2: 502, stroke: '#d9d7c9', 'stroke-width': 1 }, svg);
+    var top = HUB ? HUB.height : 502;
+    var Y = top + 58, H = 24, x = 200;
     var label = el('text', { x: 24, y: Y + H / 2, 'dominant-baseline': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#3C5343' }, svg);
     label.textContent = 'Categories';
     var chips = {};
@@ -628,6 +647,25 @@
       dot.addEventListener('click', function () { hideTooltip(); openModal(DATA[tool], tool); });
     });
 
+    initControls();
+
+    // tool names in the caption open that tool
+    document.querySelectorAll('.eco-caption .eco-jump').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!DATA[b.dataset.id]) return;
+        openModal(DATA[b.dataset.id], b.dataset.id);
+        pulse(b.dataset.id);
+      });
+    });
+
+    // "Works with" / "Tools in this category" entries open that tool
+    modalDesc.addEventListener('click', function (e) {
+      var b = e.target.closest('.eco-jump');
+      if (!b || !DATA[b.dataset.id]) return;
+      openModal(DATA[b.dataset.id], b.dataset.id);
+      pulse(b.dataset.id);
+    });
+
     modalClose.addEventListener('click', closeModal);
     overlay.addEventListener('click', function (e) {
       if (e.target === overlay) closeModal();
@@ -635,6 +673,127 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
     });
+  }
+
+  // ── Toolbar: search, zoom & pan ────────────────
+  function isTool (k) {
+    return k && k !== 'brightway' && k.indexOf('cat-') !== 0 && k.indexOf('sub-') !== 0;
+  }
+
+  function pulse (id) {
+    var n = document.querySelector('.eco-svg .eco-node[data-id="' + id + '"]');
+    if (!n) return;
+    n.classList.add('eco-match');
+    setTimeout(function () { n.classList.remove('eco-match'); }, 1600);
+  }
+
+  function initControls () {
+    var svg = document.querySelector('.eco-svg');
+    var search = document.getElementById('eco-search');
+    var count = document.getElementById('eco-count');
+    if (!svg || !search) return;
+    var allTools = Object.keys(DATA).filter(function (k) {
+      return isTool(k) && svg.querySelector('.eco-node[data-id="' + k + '"]');
+    });
+
+    function matches (k, q) {
+      if (!q) return true;
+      var d = DATA[k];
+      return (d.label + ' ' + (d.tooltip || '') + ' ' + (d.layer || '')).toLowerCase().indexOf(q) !== -1;
+    }
+
+    function apply () {
+      var q = search.value.trim().toLowerCase();
+      var show = {}, n = 0;
+      allTools.forEach(function (k) {
+        show[k] = matches(k, q);
+        if (show[k]) n++;
+      });
+      svg.querySelectorAll('.eco-node').forEach(function (node) {
+        var k = node.dataset.id;
+        if (!isTool(k)) return;
+        node.classList.toggle('eco-filtered', !show[k]);
+        node.classList.toggle('eco-match', !!q && show[k]);
+      });
+      svg.querySelectorAll('line[data-tool], .eco-dot').forEach(function (el) {
+        el.classList.toggle('eco-filtered', !show[el.getAttribute('data-tool')]);
+      });
+      svg.querySelectorAll('.eco-link').forEach(function (l) {
+        var a = l.getAttribute('data-a'), b = l.getAttribute('data-b');
+        l.classList.toggle('eco-filtered', show[a] === false || show[b] === false);
+      });
+      count.textContent = q ? n + ' of ' + allTools.length + ' tools' : allTools.length + ' tools';
+      return q ? allTools.filter(function (k) { return show[k]; }) : [];
+    }
+
+    search.addEventListener('input', apply);
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var hits = apply();
+        if (hits.length) { e.preventDefault(); openModal(DATA[hits[0]], hits[0]); }
+      } else if (e.key === 'Escape') {
+        search.value = ''; apply();
+      }
+    });
+    apply();
+
+    // zoom & pan via the viewBox (buttons, ctrl/⌘ + wheel or pinch, drag when zoomed)
+    var base = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+    var vb = base.slice();
+    function setVB () {
+      svg.setAttribute('viewBox', vb.join(' '));
+      svg.classList.toggle('is-zoomed', vb[2] < base[2] - 0.5);
+    }
+    function clamp () {
+      vb[2] = Math.min(base[2], Math.max(base[2] / 4, vb[2]));
+      vb[3] = vb[2] * base[3] / base[2];
+      vb[0] = Math.min(base[0] + base[2] - vb[2], Math.max(base[0], vb[0]));
+      vb[1] = Math.min(base[1] + base[3] - vb[3], Math.max(base[1], vb[1]));
+    }
+    function zoom (f, cx, cy) {
+      if (cx == null) { cx = vb[0] + vb[2] / 2; cy = vb[1] + vb[3] / 2; }
+      var w = vb[2] / f;
+      vb[0] = cx - (cx - vb[0]) * (w / vb[2]);
+      vb[1] = cy - (cy - vb[1]) * (w / vb[2]);
+      vb[2] = w;
+      clamp(); setVB();
+    }
+    function toSvg (e) {
+      var r = svg.getBoundingClientRect();
+      return { x: vb[0] + (e.clientX - r.left) / r.width * vb[2],
+               y: vb[1] + (e.clientY - r.top) / r.height * vb[3] };
+    }
+    document.querySelectorAll('.eco-zoom button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var z = b.dataset.zoom;
+        if (z === 'in') zoom(1.4);
+        else if (z === 'out') zoom(1 / 1.4);
+        else { vb = base.slice(); setVB(); }
+      });
+    });
+    svg.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;   // plain scrolling keeps scrolling the page
+      e.preventDefault();
+      var p = toSvg(e);
+      zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, p.x, p.y);
+    }, { passive: false });
+    var drag = null;
+    svg.addEventListener('pointerdown', function (e) {
+      if (vb[2] >= base[2] - 0.5 || e.target.closest('.eco-node, .eco-dot')) return;
+      drag = { x: e.clientX, y: e.clientY, vx: vb[0], vy: vb[1] };
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add('is-panning');
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var r = svg.getBoundingClientRect();
+      vb[0] = drag.vx - (e.clientX - drag.x) / r.width * vb[2];
+      vb[1] = drag.vy - (e.clientY - drag.y) / r.height * vb[3];
+      clamp(); setVB();
+    });
+    function endDrag () { drag = null; svg.classList.remove('is-panning'); }
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
   }
 
   // ── Tooltip helpers ───────────────────────────────────────────
@@ -663,10 +822,13 @@
     modalCat.className   = 'eco-modal-category cat-' + data.category;
     modalTitle.textContent = data.label;
     modalDesc.innerHTML = data.description;
+    if (data.layer) {
+      modalDesc.innerHTML += '<span class="eco-modal-meta">' + data.layer + '</span>';
+    }
 
     if (id && id.indexOf('sub-') === 0) {
       var items = toolsIn(id.slice(4)).map(function (t) {
-        return '<li><strong>' + DATA[t].label + '</strong></li>';
+        return '<li><button type="button" class="eco-jump" data-id="' + t + '">' + DATA[t].label + '</button></li>';
       });
       modalDesc.innerHTML += '<h4 class="eco-modal-works">Tools in this category</h4><ul class="eco-modal-works-list">' + items.join('') + '</ul>';
     } else if (id && TOOLCATS[id]) {
@@ -681,7 +843,7 @@
       var html = '<h4 class="eco-modal-works">Works with</h4><ul class="eco-modal-works-list">';
       rel.forEach(function (r) {
         var d = DATA[r.other];
-        html += '<li><strong>' + (d ? d.label : r.other) + '</strong> — ' + r.text + '</li>';
+        html += '<li>' + (d ? '<button type="button" class="eco-jump" data-id="' + r.other + '">' + d.label + '</button>' : r.other) + ' — ' + r.text + '</li>';
       });
       modalDesc.innerHTML += html + '</ul>';
     }

@@ -270,3 +270,73 @@
 .eco-sublink.active { opacity: 0.95; }
 
 .eco-modal-category.cat-subcat { background: #59636b; }
+
+/* ── Premise Hub catalogue: many links, so keep them quiet until hovered ── */
+.eco-link { opacity: 0.1; }
+.eco-modal-meta {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #6b6b5e;
+}
+
+/* ── Toolbar: search, zoom ─────────────────────── */
+.eco-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+}
+.eco-search input {
+  width: 300px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px solid #cfcdbd;
+  border-radius: 20px;
+  background: #fff;
+  font: inherit;
+}
+.eco-search input:focus { outline: 2px solid #84AE99; outline-offset: 1px; }
+.eco-zoom button {
+  padding: 4px 11px;
+  border: 1px solid #3C5343;
+  border-radius: 14px;
+  background: #fff;
+  color: #3C5343;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.eco-zoom { display: flex; gap: 4px; }
+.eco-zoom button { min-width: 32px; }
+.eco-zoom button:hover { filter: brightness(1.1); }
+.eco-count { color: #6b6b5e; font-size: 0.8rem; }
+
+.eco-svg .eco-filtered { opacity: 0.1; pointer-events: none; }
+.eco-svg > line.eco-filtered, .eco-svg .eco-link.eco-filtered { opacity: 0.03; }
+.eco-node.eco-match rect { stroke: #2B2B2B; stroke-width: 2.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+.eco-svg.is-zoomed { cursor: grab; }
+.eco-svg.is-panning { cursor: grabbing; }
+
+/* "Works with" entries jump to the related tool */
+.eco-jump {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: #3C5343;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.eco-jump:hover { color: #84AE99; }
+.eco-modal-works-list em { font-style: normal; font-size: 0.8rem; font-weight: 700; color: #1f5a8f; }
+
+/* core packages sit on the blue Brightway circle */
+.eco-core-tool rect { stroke: rgba(255,255,255,0.55); stroke-width: 1; }
