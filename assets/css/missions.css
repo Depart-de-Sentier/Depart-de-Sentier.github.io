@@ -3,10 +3,10 @@
    ============================================= */
 
 :root {
-  --primary-green: #3C5343;
-  --beige: #F0EEE1;
-  --sage: #84AE99;
-  --charcoal: #2B2B2B;
+  --primary-green: var(--color-primary);
+  --beige: var(--color-bg);
+  --sage: var(--color-accent);
+  --charcoal: var(--color-text);
 }
 
 /* --- Missions page overrides --- */
@@ -87,7 +87,8 @@
 }
 
 .missions-content a:hover {
-  color: var(--sage);
+  color: var(--primary-green);
+  border-bottom-color: var(--sage);
 }
 
 /* --- Vision Statement --- */
@@ -172,7 +173,7 @@
 .pillar-card {
   background: rgba(255, 255, 255, 0.95);
   border: none;
-  border-left: 4px solid var(--sage);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: var(--space-lg);
   transition: transform 0.25s ease;
@@ -213,7 +214,7 @@
   display: inline-block;
   padding: 0.75rem 1.75rem;
   background-color: var(--sage);
-  color: white;
+  color: var(--color-text);
   font-family: 'Nunito', sans-serif;
   font-size: 1rem;
   font-weight: 600;
@@ -224,8 +225,8 @@
 }
 
 .btn-missions-cta:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   transform: translateY(-2px);
 }
 

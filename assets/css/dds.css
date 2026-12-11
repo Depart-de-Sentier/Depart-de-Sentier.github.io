@@ -4,17 +4,17 @@
    ============================================= */
 
 /* --- Brand Font (Open Source: Nunito) --- */
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap');
 
 /* --- Brand Colors (CSS Variables) --- */
 :root {
   /* DdS Brand Palette */
   --color-primary-dark-green: #3C5343;
-  --color-primary-beige: #F0EEE1;
+  --color-primary-beige: #F0EBE1;
 
   /* Shorthand aliases */
   --primary-dark-green: #3C5343;
-  --primary-beige: #F0EEE1;
+  --primary-beige: #F0EBE1;
   --color-accent-sage: #84AE99;
   --color-dark-charcoal: #2B2B2B;
 
@@ -31,13 +31,19 @@
   --color-text-muted: #555555;
   --color-border: #d4d2c5;
   --color-link: var(--color-primary-dark-green);
-  --color-link-hover: var(--color-accent-sage);
+  --color-link-hover: var(--color-primary-dark-green); /* CR-001: hover keeps dark green text; underline turns sage */
+  --color-link-underline-hover: var(--color-accent-sage);
+  --color-sage-600: var(--color-sage-600);
+  --shadow-sm: 0 2px 12px rgba(60,83,67,.06);
+  --shadow-md: 0 4px 16px rgba(60,83,67,.08);
+  --shadow-lg: 0 8px 24px rgba(60,83,67,.15);
+  --overlay: rgba(45,63,51,.4);
 }
 
 /* --- CSS Variables (continued) --- */
 :root {
-  --font-body: 'Nunito', sans-serif;
-  --font-heading: 'Nunito', sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --space-xs: 0.5rem;
   --space-sm: 1rem;
@@ -112,7 +118,7 @@ a {
 
 a:hover {
   color: var(--color-link-hover);
-  border-bottom-color: var(--color-link-hover);
+  border-bottom-color: var(--color-link-underline-hover);
 }
 
 /* --- Typography --- */
@@ -241,7 +247,7 @@ li {
 .nav-links a {
   font-family: var(--font-body);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-text-secondary);
   border-bottom: none;
   padding: var(--space-xs) 0;
@@ -281,7 +287,7 @@ li {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
   padding: var(--space-xs) 0;
   margin: 0;
   list-style: none;
@@ -318,7 +324,7 @@ li {
   padding: var(--space-xs) var(--space-md);
   font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-text-secondary);
   white-space: nowrap;
   border-bottom: none;
@@ -347,7 +353,7 @@ li {
 .nav-dropdown-about .nav-dropdown-menu a:hover,
 .nav-dropdown-events .nav-dropdown-menu a:hover {
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   border-bottom: none;
 }
 
@@ -402,7 +408,7 @@ li {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(45,63,51,.3);
   z-index: 1;
 }
 
@@ -442,7 +448,7 @@ li {
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
-  color: #84AE99;
+  color: var(--color-primary);
   padding: var(--space-sm);
   animation: hero-scroll-bounce 2s ease-in-out infinite;
   transition: color 0.2s ease;
@@ -489,7 +495,7 @@ li {
 }
 
 .announcement-secondary a {
-  font-weight: 500;
+  font-weight: 400;
   font-size: 1.05rem;
 }
 
@@ -561,12 +567,12 @@ li {
 }
 
 .content-card ul li a {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .content-card p a {
-  color: var(--color-accent);
-  font-weight: 500;
+  color: var(--color-primary);
+  font-weight: 600;
   border-bottom: 1px solid var(--color-accent);
 }
 
@@ -578,7 +584,7 @@ li {
 /* --- Pillars of Impact (Home) --- */
 .pillars-of-impact {
   padding: var(--space-2xl) 0;
-  background-color: #F0EEE1;
+  background-color: var(--color-bg);
 }
 
 .pillars-of-impact-title {
@@ -614,7 +620,7 @@ li {
 }
 
 .pillar-card-light {
-  background-color: #F0EEE1;
+  background-color: var(--color-bg);
   color: #2B2B2B;
   border-color: rgba(43, 43, 43, 0.05);
 }
@@ -640,7 +646,7 @@ li {
 }
 
 .pillar-card-light a:hover {
-  color: var(--color-accent-sage);
+  color: var(--color-primary-dark-green);
   border-bottom-color: var(--color-accent-sage);
 }
 
@@ -773,8 +779,8 @@ li {
 
 .team-card-role {
   font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--color-accent-sage);
+  font-weight: 400;
+  color: var(--color-text-muted);
   margin: 0 0 var(--space-sm);
 }
 
@@ -831,7 +837,7 @@ li {
   display: inline-block;
   padding: 0.6rem 1.4rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-weight: 600;
   font-size: 0.9rem;
   border-radius: var(--border-radius);
@@ -878,7 +884,7 @@ li {
 
 .board-member a {
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-text-secondary);
   border-bottom: none;
   display: block;
@@ -1099,7 +1105,7 @@ li {
   text-decoration: underline;
   text-underline-offset: 2px;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .ecosystem-caption a:hover {
@@ -1194,7 +1200,7 @@ li {
   margin: 0 0 var(--space-md);
   width: 56px;
   height: 56px;
-  color: var(--color-accent-sage);
+  color: var(--color-primary);
 }
 
 .about-hub-icon svg {
@@ -1233,7 +1239,7 @@ li {
   display: inline-block;
   padding: 0.75rem 1.75rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 1rem;
@@ -1250,7 +1256,7 @@ li {
 
 .btn-accent-light {
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
 }
 
 .btn-accent-light:hover {
@@ -1324,7 +1330,7 @@ li {
 }
 
 .transparency-card {
-  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-primary-light) 100%);
+  background: var(--color-primary);
   color: white;
   border-radius: calc(var(--border-radius) * 2);
   padding: var(--space-xl) var(--space-xl);
@@ -1381,11 +1387,11 @@ li {
 }
 
 .btn-github:hover {
-  background-color: #f0f0f0;
+  background-color: var(--color-bg);
   color: var(--color-primary-dark);
   border-bottom: none;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-lg);
 }
 
 .btn-github svg {
@@ -1618,7 +1624,7 @@ li {
   display: inline-block;
   padding: 0.75rem 1.5rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 1rem;
@@ -1629,8 +1635,8 @@ li {
 }
 
 .btn-events:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   transform: translateY(-2px);
 }
 
@@ -1693,7 +1699,7 @@ li {
   display: inline-block;
   padding: 0.5rem 0.75rem;
   background: #84AE99;
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-heading);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1706,8 +1712,8 @@ li {
 }
 
 .past-event-buttons .btn-past-event:hover {
-  background: #6d9886;
-  color: white;
+  background: var(--color-sage-600);
+  color: var(--color-text);
 }
 
 .past-event-buttons .btn-past-event:only-child {
@@ -1733,7 +1739,7 @@ li {
   flex-shrink: 0;
   padding: 0.75rem 1.5rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.95rem;
@@ -1744,8 +1750,8 @@ li {
 }
 
 .btn-governance-repo:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   transform: translateY(-2px);
 }
 
@@ -1916,6 +1922,16 @@ li {
   box-shadow: 0 2px 12px rgba(60, 83, 67, 0.06);
 }
 
+.projects-outputs {
+  margin-top: var(--space-2xl);
+}
+
+.projects-outputs h2 {
+  font-size: 1.5rem;
+  color: var(--color-primary-dark-green);
+  margin-bottom: var(--space-lg);
+}
+
 .project-title {
   font-family: var(--font-body);
   font-size: 1.25rem;
@@ -1932,8 +1948,8 @@ li {
 
 .project-link {
   font-size: 0.9rem;
-  color: var(--color-accent-sage);
-  font-weight: 500;
+  color: var(--color-primary);
+  font-weight: 400;
   text-decoration: none;
   transition: color var(--transition);
 }
@@ -2002,7 +2018,7 @@ li {
 }
 
 .contact-email {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-dark-charcoal);
 }
 
@@ -2010,7 +2026,7 @@ li {
   display: inline-block;
   padding: 0.65rem 1.5rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.95rem;
@@ -2027,8 +2043,9 @@ li {
 }
 
 .contact-support {
-  background: #F0EEE1;
-  border-left: 4px solid #84AE99;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
   padding: 20px;
   font-family: var(--font-body);
 }
@@ -2054,7 +2071,7 @@ li {
 }
 
 .contact-support-text a:hover {
-  color: var(--color-accent-sage);
+  color: var(--color-primary);
 }
 
 .contact-support-icon {
@@ -2096,7 +2113,7 @@ li {
   width: 60%;
   max-width: 420px;
   height: 1px;
-  background: linear-gradient(to right, var(--color-accent-sage), transparent);
+  background: var(--color-border);
   margin-bottom: var(--space-lg);
 }
 
@@ -2138,7 +2155,7 @@ li {
   display: inline-block;
   padding: 0.25rem 0.65rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
@@ -2150,8 +2167,8 @@ li {
 }
 
 a.news-tag:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
 }
 
 .news-item-heading {
@@ -2238,7 +2255,7 @@ a.news-tag:hover {
 }
 
 .back-link:hover {
-  color: var(--color-accent-sage);
+  color: var(--color-primary);
 }
 
 .btn-article {
@@ -2246,7 +2263,7 @@ a.news-tag:hover {
   margin-top: var(--space-md);
   padding: 0.75rem 1.5rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 1rem;
@@ -2256,8 +2273,8 @@ a.news-tag:hover {
 }
 
 .btn-article:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   transform: translateY(-2px);
 }
 
@@ -2323,7 +2340,7 @@ a.news-tag:hover {
 
 .school-page .school-callout {
   background-color: var(--color-bg-subtle);
-  border-left: 4px solid var(--color-accent-sage);
+  border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
   padding: var(--space-sm) var(--space-md);
   margin-bottom: var(--space-md);
@@ -2333,7 +2350,7 @@ a.news-tag:hover {
   display: inline-block;
   padding: 0.75rem 1.75rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 1rem;
@@ -2345,8 +2362,8 @@ a.news-tag:hover {
 }
 
 .btn-back-to-schools:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   border-bottom: none;
   transform: translateY(-1px);
 }
@@ -2355,7 +2372,7 @@ a.news-tag:hover {
   display: inline-block;
   padding: 0.5rem 1rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.95rem;
@@ -2366,8 +2383,8 @@ a.news-tag:hover {
 }
 
 .btn-back-to-events:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   transform: translateY(-1px);
 }
 
@@ -2417,13 +2434,13 @@ a.news-tag:hover {
 .brightcon-card-2026 .card-btn-website {
   background-color: var(--color-accent-sage);
   border-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
 }
 
 .brightcon-card-2026 .card-btn-website:hover {
-  background-color: #6d9886;
-  border-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  border-color: var(--color-sage-600);
+  color: var(--color-text);
 }
 
 .brightcon-card-2026 .card-btn-website svg {
@@ -2438,7 +2455,7 @@ a.news-tag:hover {
 }
 
 .brightcon-card {
-  background: #F0EEE1;
+  background: var(--color-bg);
   border-radius: var(--border-radius);
   border: 2px solid transparent;
   padding: var(--space-md) var(--space-lg);
@@ -2474,11 +2491,11 @@ a.news-tag:hover {
 
 .brightcon-archive-note a {
   color: var(--color-primary-dark-green);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .brightcon-archive-note a:hover {
-  color: var(--color-accent-sage);
+  color: var(--color-primary);
 }
 
 /* --- Brightcon 2026 Page --- */
@@ -2496,7 +2513,7 @@ a.news-tag:hover {
   display: inline-block;
   padding: 0.5rem 1rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.95rem;
@@ -2507,8 +2524,8 @@ a.news-tag:hover {
 }
 
 .btn-back-to-news:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   transform: translateY(-1px);
 }
 
@@ -2563,7 +2580,7 @@ a.news-tag:hover {
 }
 
 .brightcon-details a:hover {
-  color: var(--color-accent-sage);
+  color: var(--color-primary);
 }
 
 .brightcon-2026-subheading {
@@ -2598,14 +2615,14 @@ a.news-tag:hover {
   margin-top: 0;
 }
 
-.btn-brightcon-outline {
+.btn-brightcon.btn-brightcon-outline {
   background-color: transparent;
-  color: var(--color-accent-sage);
-  border: 2px solid var(--color-accent-sage);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
 }
 
-.btn-brightcon-outline:hover {
-  background-color: var(--color-accent-sage);
+.btn-brightcon.btn-brightcon-outline:hover {
+  background-color: var(--color-primary);
   color: white;
 }
 
@@ -2614,7 +2631,7 @@ a.news-tag:hover {
   margin-top: var(--space-md);
   padding: 0.75rem 1.5rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 1rem;
@@ -2624,8 +2641,8 @@ a.news-tag:hover {
 }
 
 .btn-brightcon:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   transform: translateY(-2px);
 }
 
@@ -2679,7 +2696,7 @@ a.news-tag:hover {
   display: inline-block;
   padding: 0.65rem 1.25rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   text-decoration: none;
   font-family: var(--font-body);
   font-weight: 600;
@@ -2691,7 +2708,7 @@ a.news-tag:hover {
 }
 
 .btn-newsletter:hover {
-  background-color: #6d9886;
+  background-color: var(--color-sage-600);
   transform: translateY(-1px);
 }
 
@@ -2903,7 +2920,7 @@ a.news-tag:hover {
 }
 
 .job-meta-icon {
-  color: var(--color-accent-sage);
+  color: var(--color-primary);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -2948,7 +2965,7 @@ a.news-tag:hover {
   margin-top: var(--space-md);
   padding: 0.75rem 1.5rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 1rem;
@@ -2958,8 +2975,8 @@ a.news-tag:hover {
 }
 
 .btn-apply:hover {
-  background-color: #6d9886;
-  color: white;
+  background-color: var(--color-sage-600);
+  color: var(--color-text);
   transform: translateY(-2px);
 }
 
@@ -3008,6 +3025,142 @@ a.news-tag:hover {
   margin: 0 auto;
 }
 
+/* --- Featured upcoming school (open for applications) --- */
+.schools-intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin: calc(var(--space-xl) * -0.5) auto var(--space-xl);
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 900px) {
+  .schools-intro {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.schools-intro .schools-callout {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.school-featured {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.school-featured-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.school-featured-body {
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+}
+
+.school-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.school-featured-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: school-featured-pulse 2s ease-in-out infinite;
+}
+
+@keyframes school-featured-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(132,174,153,.6); }
+  50% { box-shadow: 0 0 0 5px rgba(132,174,153,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-featured-dot { animation: none; }
+}
+
+.school-featured-eyebrow {
+  margin: var(--space-md) 0 var(--space-xs);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.school-featured h2 {
+  font-size: 1.35rem;
+  margin-bottom: var(--space-xs);
+}
+
+.school-featured-meta {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin: 0 0 var(--space-sm);
+}
+
+.school-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.btn-school-apply,
+.btn-school-details {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: none;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btn-school-apply {
+  background: var(--color-primary);
+  color: white;
+  border: 1px solid var(--color-primary);
+}
+
+.btn-school-apply:hover {
+  background: var(--color-primary-light);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-school-details {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-school-details:hover {
+  background: var(--color-primary);
+  color: white;
+}
+
 .schools-callout {
   background-color: white;
   border: 1px solid var(--color-border);
@@ -3018,7 +3171,7 @@ a.news-tag:hover {
   margin: calc(var(--space-xl) * -0.5) auto var(--space-xl);
   position: relative;
   z-index: 1;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
 }
 
 .schools-callout h2 {
@@ -3043,7 +3196,7 @@ a.news-tag:hover {
 .schools-section {
   padding: 0 0 var(--space-2xl);
   max-width: none;
-  background: #F0EEE1;
+  background: var(--color-bg);
 }
 
 .schools-section-title {
@@ -3064,7 +3217,7 @@ a.news-tag:hover {
 }
 
 .school-card {
-  background: #F0EEE1;
+  background: var(--color-bg);
   border-radius: var(--border-radius);
   border: 2px solid transparent;
   padding: var(--space-md) var(--space-lg);
@@ -3094,7 +3247,7 @@ a.news-tag:hover {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--color-accent-sage);
+  color: var(--color-text-muted);
   background: rgba(132, 174, 153, 0.12);
   padding: 0.25rem 0.65rem;
   border-radius: 4px;
@@ -3132,7 +3285,7 @@ a.news-tag:hover {
   gap: 0.4rem;
   font-family: var(--font-heading);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 400;
   text-decoration: none;
   border-radius: 4px;
   padding: 8px 12px;
@@ -3160,14 +3313,14 @@ a.news-tag:hover {
 .card-btn-materials {
   background: #3C5343;
   border: 2px solid #3C5343;
-  color: #F0EEE1;
+  color: var(--color-bg);
 }
 
 
 .card-btn-materials:hover {
   background: var(--color-primary-dark);
   border-color: var(--color-primary-dark);
-  color: #F0EEE1;
+  color: var(--color-bg);
 }
 
 .btn-school-github {
@@ -3194,7 +3347,7 @@ a.news-tag:hover {
   display: inline-block;
   padding: 0.6rem 1.4rem;
   background-color: var(--color-accent-sage);
-  color: white;
+  color: var(--color-text);
   font-weight: 600;
   font-size: 0.88rem;
   border-radius: var(--border-radius);
@@ -3258,7 +3411,7 @@ a.news-tag:hover {
     width: min(80vw, 300px);
     background-color: var(--color-primary-beige);
     border-left: 1px solid var(--color-border);
-    box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+    box-shadow: -4px 0 24px rgba(60,83,67,.15);
     flex-direction: column;
     gap: 0;
     padding: 5rem 2rem 2rem;
@@ -3278,7 +3431,7 @@ a.news-tag:hover {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.4);
+    background: var(--overlay);
     z-index: 299;
   }
 

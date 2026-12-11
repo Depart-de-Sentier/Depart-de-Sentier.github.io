@@ -21,13 +21,13 @@
   <style>
     .sp-main { padding: var(--space-2xl) 0; }
     .sp-header { max-width: 780px; margin: 0 0 var(--space-lg); }
-    .sp-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-sage); margin-bottom: 6px; }
+    .sp-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 6px; }
     .sp-lead { font-size: 1.05rem; line-height: 1.8; color: var(--color-text-secondary); max-width: 680px; }
     .sp-diagram-scroll { overflow: hidden; padding-bottom: var(--space-md); }
     .sp-diagram { position: relative; width: 1340px; height: 640px; font-family: var(--font-body); transform-origin: top left; }
     .sp-node { text-decoration: none; color: inherit; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
     .sp-node:hover { border-color: var(--color-accent-sage); box-shadow: 0 8px 24px rgba(60,83,67,.15); transform: translateY(-2px); }
-    .sp-gh-icon { position: absolute; top: 8px; right: 8px; color: var(--color-accent-sage); display: flex; }
+    .sp-gh-icon { position: absolute; top: 8px; right: 8px; color: var(--color-primary); display: flex; }
   </style>
 </head>
 <body class="sentier-platform-page">
@@ -83,10 +83,10 @@
       <div class="sp-diagram">
 
         <!-- User feedback (foundation) -->
-        <div style="position:absolute; left:0; top:0; width:1340px; height:640px; z-index:0; clip-path:polygon(532px 528px, 1034px 640px, 30px 640px); background:#a9c3b6;"></div>
+        <div style="position:absolute; left:0; top:0; width:1340px; height:640px; z-index:0; clip-path:polygon(532px 528px, 1034px 640px, 30px 640px); background:#84AE99;"></div>
         <div style="position:absolute; left:532px; top:566px; transform:translateX(-50%); text-align:center; z-index:1; white-space:nowrap;">
-          <div style="font-size:22px; font-weight:700; color:#28382e;">User feedback (human)</div>
-          <div style="font-size:15px; color:#2f4438; margin-top:2px;">taken into account across every module</div>
+          <div style="font-size:22px; font-weight:700; color:#2B2B2B;">User feedback (human)</div>
+          <div style="font-size:15px; color:#2B2B2B; margin-top:2px;">taken into account across every module</div>
         </div>
 
         <!-- Arrows -->
@@ -102,13 +102,13 @@
         <div style="position:absolute; left:769px; top:447px; width:232px; height:11px; border-top:2px solid #3C5343; transform-origin:0 0; transform:rotate(180deg); z-index:2;"><div style="position:absolute; right:-2px; top:-6px; width:0; height:0; border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:9px solid #3C5343;"></div></div>
 
         <!-- Input Data -->
-        <div style="position:absolute; left:40px; top:30px; width:200px; height:74px; background:#fff; border:1.5px solid #3C5343; border-radius:14px; box-shadow:0 2px 12px rgba(60,83,67,.08); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:3;">
+        <div style="position:absolute; left:40px; top:30px; width:200px; height:74px; background:#fff; border:1.5px solid #3C5343; border-radius:12px; box-shadow:0 2px 12px rgba(60,83,67,.08); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:3;">
           <div style="font-size:18px; font-weight:700; color:#3C5343;">Input Data</div>
           <div style="font-size:15px; color:#3C5343;">(open metadata)</div>
         </div>
 
         <!-- Vocabulary -->
-        <a href="https://github.com/sentier-dev/sentier-vocab" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:84px; top:143px; width:124px; height:60px; background:#fff; border:1.5px solid #3C5343; border-radius:14px; box-shadow:0 2px 12px rgba(60,83,67,.08); display:flex; align-items:center; justify-content:center; z-index:3;">
+        <a href="https://github.com/sentier-dev/sentier-vocab" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:84px; top:143px; width:124px; height:60px; background:#fff; border:1.5px solid #3C5343; border-radius:12px; box-shadow:0 2px 12px rgba(60,83,67,.08); display:flex; align-items:center; justify-content:center; z-index:3;">
           <div style="font-size:18px; font-weight:700; color:#3C5343;">Vocabulary</div>
           <span class="sp-gh-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span>
         </a>
@@ -116,67 +116,67 @@
         <!-- Models -->
         <div style="position:absolute; left:426px; top:8px; width:190px; height:190px; background:#fff; border:1.5px solid #3C5343; border-radius:50%; box-shadow:0 2px 12px rgba(60,83,67,.08); z-index:3;">
           <div style="position:absolute; top:14px; left:0; right:0; text-align:center; font-size:18px; font-weight:700; color:#3C5343;">Models</div>
-          <div style="position:absolute; left:26px; top:50px; width:64px; height:64px; border-radius:50%; background:#d5e2da; display:flex; align-items:center; justify-content:center; font-size:12px; color:#3C5343;">model</div>
-          <div style="position:absolute; left:108px; top:56px; width:52px; height:52px; border-radius:50%; background:#d5e2da; display:flex; align-items:center; justify-content:center; font-size:12px; color:#3C5343;">model</div>
-          <div style="position:absolute; left:66px; top:108px; width:70px; height:70px; border-radius:50%; background:#d5e2da; display:flex; align-items:center; justify-content:center; font-size:12px; color:#3C5343;">model</div>
+          <div style="position:absolute; left:26px; top:50px; width:64px; height:64px; border-radius:50%; background:#E8E6D9; display:flex; align-items:center; justify-content:center; font-size:12px; color:#3C5343;">model</div>
+          <div style="position:absolute; left:108px; top:56px; width:52px; height:52px; border-radius:50%; background:#E8E6D9; display:flex; align-items:center; justify-content:center; font-size:12px; color:#3C5343;">model</div>
+          <div style="position:absolute; left:66px; top:108px; width:70px; height:70px; border-radius:50%; background:#E8E6D9; display:flex; align-items:center; justify-content:center; font-size:12px; color:#3C5343;">model</div>
         </div>
 
         <!-- Importer -->
-        <a href="https://github.com/sentier-dev/sentier-importers" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:30px; top:262px; width:248px; height:206px; background:#fff; border:1.5px solid #3C5343; border-radius:14px; box-shadow:0 2px 12px rgba(60,83,67,.08); z-index:3; display:block;">
+        <a href="https://github.com/sentier-dev/sentier-importers" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:30px; top:262px; width:248px; height:206px; background:#fff; border:1.5px solid #3C5343; border-radius:12px; box-shadow:0 2px 12px rgba(60,83,67,.08); z-index:3; display:block;">
           <div style="position:absolute; top:12px; left:0; right:0; text-align:center; font-size:18px; font-weight:700; color:#3C5343;">Importer</div>
           <span class="sp-gh-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span>
         </a>
-        <div style="position:absolute; left:52px; top:306px; width:204px; height:70px; background:#7d9c88; clip-path:polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%); filter:drop-shadow(0 2px 6px rgba(60,83,67,.18)); display:flex; align-items:center; justify-content:center; text-align:center; z-index:4;"><span style="font-size:15px; font-weight:600; color:#22332a;">Validation (auto)</span></div>
-        <div style="position:absolute; left:46px; top:386px; width:216px; height:74px; background:#7d9c88; clip-path:polygon(13% 0%, 87% 0%, 100% 50%, 87% 100%, 13% 100%, 0% 50%); filter:drop-shadow(0 2px 6px rgba(60,83,67,.18)); display:flex; align-items:center; justify-content:center; text-align:center; z-index:4;"><span style="font-size:14px; font-weight:600; color:#22332a; line-height:1.25; padding:0 26px;">Cross-check (auto) based on external sources</span></div>
+        <div style="position:absolute; left:52px; top:306px; width:204px; height:70px; background:#84AE99; clip-path:polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%); filter:drop-shadow(0 2px 6px rgba(60,83,67,.18)); display:flex; align-items:center; justify-content:center; text-align:center; z-index:4;"><span style="font-size:15px; font-weight:600; color:#2B2B2B;">Validation (auto)</span></div>
+        <div style="position:absolute; left:46px; top:386px; width:216px; height:74px; background:#84AE99; clip-path:polygon(13% 0%, 87% 0%, 100% 50%, 87% 100%, 13% 100%, 0% 50%); filter:drop-shadow(0 2px 6px rgba(60,83,67,.18)); display:flex; align-items:center; justify-content:center; text-align:center; z-index:4;"><span style="font-size:14px; font-weight:600; color:#2B2B2B; line-height:1.25; padding:0 26px;">Cross-check (auto) based on external sources</span></div>
 
         <!-- Inventory -->
-        <div class="sp-node" style="position:absolute; left:430px; top:233px; width:190px; height:194px; background:#fff; border:1.5px solid #3C5343; border-radius:14px; box-shadow:0 2px 12px rgba(60,83,67,.08); z-index:3; display:block;">
+        <div class="sp-node" style="position:absolute; left:430px; top:233px; width:190px; height:194px; background:#fff; border:1.5px solid #3C5343; border-radius:12px; box-shadow:0 2px 12px rgba(60,83,67,.08); z-index:3; display:block;">
           <a href="https://github.com/sentier-dev/sentier-inventory" target="_blank" rel="noopener noreferrer" aria-label="Inventory repository" style="position:absolute; inset:0; z-index:1;"></a>
           <div style="position:absolute; top:12px; left:0; right:0; text-align:center; font-size:18px; font-weight:700; color:#3C5343; pointer-events:none;">Inventory</div>
           <span class="sp-gh-icon" style="z-index:5; pointer-events:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span>
-          <div style="position:absolute; left:17px; top:44px; width:156px; height:64px; background:#fff; border:1px solid #c6c2ac; border-radius:8px; z-index:4; pointer-events:none;">
+          <div style="position:absolute; left:17px; top:44px; width:156px; height:64px; background:#fff; border:1px solid #D4D2C5; border-radius:8px; z-index:4; pointer-events:none;">
             <div style="position:absolute; top:5px; left:0; right:0; text-align:center; font-size:15px; font-weight:600; color:#3C5343;">foreground</div>
-            <a href="https://github.com/sentier-dev/sentier-agribalyse" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:8px; bottom:5px; width:140px; height:28px; background:#dad6c4; border:1px solid #c6c2ac; border-radius:6px; display:flex; align-items:center; justify-content:center; gap:4px; font-size:12px; font-weight:600; color:#3C5343; pointer-events:auto;">sentier-agribalyse <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></a>
+            <a href="https://github.com/sentier-dev/sentier-agribalyse" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:8px; bottom:5px; width:140px; height:28px; background:#E0DED1; border:1px solid #D4D2C5; border-radius:6px; display:flex; align-items:center; justify-content:center; gap:4px; font-size:12px; font-weight:600; color:#3C5343; pointer-events:auto;">sentier-agribalyse <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></a>
           </div>
-          <div style="position:absolute; left:17px; top:118px; width:156px; height:64px; background:#fff; border:1px solid #c6c2ac; border-radius:8px; z-index:4; pointer-events:none;">
+          <div style="position:absolute; left:17px; top:118px; width:156px; height:64px; background:#fff; border:1px solid #D4D2C5; border-radius:8px; z-index:4; pointer-events:none;">
             <div style="position:absolute; top:5px; left:0; right:0; text-align:center; font-size:15px; font-weight:600; color:#3C5343;">background</div>
-            <a href="https://github.com/sentier-dev/sentier-bafu" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:8px; bottom:5px; width:140px; height:28px; background:#dad6c4; border:1px solid #c6c2ac; border-radius:6px; display:flex; align-items:center; justify-content:center; gap:4px; font-size:12px; font-weight:600; color:#3C5343; pointer-events:auto;">sentier-bafu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></a>
+            <a href="https://github.com/sentier-dev/sentier-bafu" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:8px; bottom:5px; width:140px; height:28px; background:#E0DED1; border:1px solid #D4D2C5; border-radius:6px; display:flex; align-items:center; justify-content:center; gap:4px; font-size:12px; font-weight:600; color:#3C5343; pointer-events:auto;">sentier-bafu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></a>
           </div>
         </div>
 
         <!-- LCIA Methods -->
-        <a href="https://github.com/sentier-dev/sentier-methods" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:430px; top:458px; width:190px; height:70px; background:#fff; border:1.5px solid #3C5343; border-radius:14px; box-shadow:0 2px 12px rgba(60,83,67,.08); display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; color:#3C5343; z-index:3;">
+        <a href="https://github.com/sentier-dev/sentier-methods" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:430px; top:458px; width:190px; height:70px; background:#fff; border:1.5px solid #3C5343; border-radius:12px; box-shadow:0 2px 12px rgba(60,83,67,.08); display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; color:#3C5343; z-index:3;">
           LCIA Methods
           <span class="sp-gh-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span>
         </a>
 
         <!-- Review (human) -->
-        <div style="position:absolute; left:801px; top:208px; width:184px; height:90px; clip-path:polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%); filter:drop-shadow(0 2px 6px rgba(60,83,67,.18)); display:flex; align-items:center; justify-content:center; text-align:center; z-index:3; background-color:#A9C3B6;"><span style="font-size:17px; font-weight:700; color:#22332a; line-height:1.2;">Review<br>(human)</span></div>
+        <div style="position:absolute; left:801px; top:208px; width:184px; height:90px; clip-path:polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%); filter:drop-shadow(0 2px 6px rgba(60,83,67,.18)); display:flex; align-items:center; justify-content:center; text-align:center; z-index:3; background-color:#84AE99;"><span style="font-size:17px; font-weight:700; color:#2B2B2B; line-height:1.2;">Review<br>(human)</span></div>
 
         <!-- Flow Mapper -->
-        <a href="https://github.com/sentier-dev/sentier-mappings" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:781px; top:356px; width:214px; height:150px; background:#fff; border:1.5px solid #3C5343; border-radius:14px; box-shadow:0 2px 12px rgba(60,83,67,.08); z-index:3; display:block;">
+        <a href="https://github.com/sentier-dev/sentier-mappings" target="_blank" rel="noopener noreferrer" class="sp-node" style="position:absolute; left:781px; top:356px; width:214px; height:150px; background:#fff; border:1.5px solid #3C5343; border-radius:12px; box-shadow:0 2px 12px rgba(60,83,67,.08); z-index:3; display:block;">
           <div style="position:absolute; top:12px; left:46px; text-align:center; font-size:18px; font-weight:700; color:#3C5343;">Flow Mapper</div>
           <span class="sp-gh-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span>
         </a>
-        <div style="position:absolute; left:807px; top:414px; width:162px; height:64px; background:#dad6c4; border:1px solid #c6c2ac; border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:15px; font-weight:600; color:#3C5343; line-height:1.25; z-index:4;">consensus<br>elementary flows</div>
+        <div style="position:absolute; left:807px; top:414px; width:162px; height:64px; background:#E0DED1; border:1px solid #D4D2C5; border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:15px; font-weight:600; color:#3C5343; line-height:1.25; z-index:4;">consensus<br>elementary flows</div>
 
         <!-- Edge labels -->
-        <div style="position:absolute; left:338px; top:92px; transform:translate(-50%,-50%); background:#F0EEE1; border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">ingest</div>
-        <div style="position:absolute; left:102px; top:232px; transform:translate(-50%,-50%); background:#F0EEE1; border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">imports</div>
-        <div style="position:absolute; left:337px; top:387px; transform:translate(-50%,-50%); background:#F0EEE1; border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">imports</div>
-        <div style="position:absolute; left:591px; top:216px; transform:translate(-50%,-50%); background:#F0EEE1; border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">generate</div>
-        <div style="position:absolute; left:749px; top:257px; transform:translate(-50%,-50%); background:#F0EEE1; border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">review</div>
-        <div style="position:absolute; left:691px; top:426px; transform:translate(-50%,-50%); background:#F0EEE1; border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">map flows</div>
+        <div style="position:absolute; left:338px; top:92px; transform:translate(-50%,-50%); background:var(--color-bg); border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">ingest</div>
+        <div style="position:absolute; left:102px; top:232px; transform:translate(-50%,-50%); background:var(--color-bg); border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">imports</div>
+        <div style="position:absolute; left:337px; top:387px; transform:translate(-50%,-50%); background:var(--color-bg); border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">imports</div>
+        <div style="position:absolute; left:591px; top:216px; transform:translate(-50%,-50%); background:var(--color-bg); border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">generate</div>
+        <div style="position:absolute; left:749px; top:257px; transform:translate(-50%,-50%); background:var(--color-bg); border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">review</div>
+        <div style="position:absolute; left:691px; top:426px; transform:translate(-50%,-50%); background:var(--color-bg); border:1px solid #d4d2c5; color:#4a6652; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; z-index:4;">map flows</div>
 
         <!-- Legend -->
-        <div style="position:absolute; left:1061px; top:163px; width:244px; background:#fff; border:1.5px solid #3C5343; border-radius:14px; box-shadow:0 2px 12px rgba(60,83,67,.08); padding:16px 22px; box-sizing:border-box; z-index:5;">
-          <div style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#84AE99; margin-bottom:14px;">Legend</div>
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:36px; height:20px; background:#fff; border:1.5px solid #3C5343; border-radius:5px;"></span></span><span style="font-size:14px; color:#2B2B2B;">Module</span></div>
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:36px; height:20px; background:#dad6c4; border:1px solid #c6c2ac; border-radius:5px;"></span></span><span style="font-size:14px; color:#2B2B2B;">Datasets / databases / flows</span></div>
+        <div style="position:absolute; left:1061px; top:163px; width:244px; background:#fff; border:1.5px solid #3C5343; border-radius:12px; box-shadow:0 2px 12px rgba(60,83,67,.08); padding:16px 22px; box-sizing:border-box; z-index:5;">
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#555555; margin-bottom:14px;">Legend</div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:36px; height:20px; background:#fff; border:1.5px solid #3C5343; border-radius:6px;"></span></span><span style="font-size:14px; color:#2B2B2B;">Module</span></div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:36px; height:20px; background:#E0DED1; border:1px solid #D4D2C5; border-radius:6px;"></span></span><span style="font-size:14px; color:#2B2B2B;">Datasets / databases / flows</span></div>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:36px; height:22px; background:#fff; border:1.5px solid #3C5343; border-radius:50%;"></span></span><span style="font-size:14px; color:#2B2B2B;">Models</span></div>
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:34px; height:22px; clip-path:polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%); background-color:#A9C3B6;"></span></span><span style="font-size:14px; color:#2B2B2B;">Checking</span></div>
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:28px; height:22px; background:#a9c3b6; clip-path:polygon(50% 0%, 100% 100%, 0% 100%);"></span></span><span style="font-size:14px; color:#2B2B2B;">User feedback</span></div>
-          <div style="display:flex; align-items:center; gap:14px; padding-top:12px; border-top:1px solid #eceadd;"><span style="flex:0 0 40px; display:flex; justify-content:center; color:#84AE99;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span><span style="font-size:14px; color:#2B2B2B;">Links to GitHub repo</span></div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:34px; height:22px; clip-path:polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%); background-color:#84AE99;"></span></span><span style="font-size:14px; color:#2B2B2B;">Checking</span></div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;"><span style="flex:0 0 40px; display:flex; justify-content:center;"><span style="width:28px; height:22px; background:#84AE99; clip-path:polygon(50% 0%, 100% 100%, 0% 100%);"></span></span><span style="font-size:14px; color:#2B2B2B;">User feedback</span></div>
+          <div style="display:flex; align-items:center; gap:14px; padding-top:12px; border-top:1px solid #D4D2C5;"><span style="flex:0 0 40px; display:flex; justify-content:center; color:#3C5343;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span><span style="font-size:14px; color:#2B2B2B;">Links to GitHub repo</span></div>
         </div>
 
       </div>
