@@ -1958,6 +1958,26 @@ li {
   color: var(--color-primary-dark-green);
 }
 
+/* Whole card clickable when it has a link: the link stretches over the card. */
+.project-card:has(.project-link) {
+  position: relative;
+  cursor: pointer;
+}
+
+.project-card:has(.project-link):hover {
+  box-shadow: var(--shadow-md);
+}
+
+.project-card .project-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.project-card:hover .project-link {
+  border-bottom-color: var(--color-accent);
+}
+
 /* --- Contact Page --- */
 .contact-page {
   background-color: var(--color-primary-beige);
@@ -3060,6 +3080,37 @@ a.news-tag:hover {
   box-shadow: var(--shadow-sm);
 }
 
+/* Whole card clickable: the card's page link stretches over the card;
+   the other buttons sit above it and keep their own targets. */
+.school-featured,
+.school-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.school-featured .btn-school-details::after,
+.school-card .card-btn-website::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.school-featured .btn-school-apply,
+.school-card .card-btn-materials {
+  position: relative;
+  z-index: 2;
+}
+
+.school-featured {
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.school-featured:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+}
+
 .school-featured-image {
   width: 100%;
   height: 180px;
@@ -3684,4 +3735,49 @@ a.news-tag:hover {
   .team-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* --- Whole-card links ---
+   Each card's main link stretches over the whole card (::after), so a click
+   anywhere on the card follows it. Secondary links in the same card sit above
+   the stretched layer and keep their own targets. Cards whose only link is an
+   email address (careers, contact, call for proposals) are left out on purpose. */
+.team-card,
+.brightcon-card,
+.events-card,
+.governance-card,
+.news-item {
+  position: relative;
+  cursor: pointer;
+}
+
+.team-card .team-link:first-child::after,
+.brightcon-card .card-btn:first-child::after,
+.events-card .btn-events::after,
+.governance-card .btn-governance-repo::after,
+.news-item .news-item-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.team-card .team-link,
+.brightcon-card .card-btn,
+.news-item .news-tag,
+.news-item a:not(.news-item-link) {
+  position: relative;
+  z-index: 2;
+}
+
+.team-card .team-link:first-child {
+  position: static;
+}
+
+.brightcon-card .card-btn:first-child {
+  position: static;
+}
+
+.news-item:hover .news-item-link {
+  border-bottom-color: var(--color-accent);
 }
